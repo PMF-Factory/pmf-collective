@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMF Collective</title>
+<meta name="description" content="PMF Collective: a shared, plain-language translation of Product-Market Fit for founders, investors and the startup ecosystem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Pinyon+Script&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed, formal, elegant: an engraved invitation to a shared standard
+   IDEA   a letterpress card: black ink on white stock, one monogram, generous air
+   PICTURE the PMF Collective wordmark alone on the first screen; a lettered list in What
+   COLOUR pure white stock, black ink, grey #6b6b6b for quiet text; hairline rules
+   TYPE   Archivo Black (PMF, straight and bold) + Pinyon Script (Collective, lettering) + Hanken Grotesk text
+   LAYOUT screen one: logo centred only; then sections with script heading left, content right; stack under 760px */
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#6b6b6b;--rule:#e4e4e4;--soft:#f6f6f6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.logo{display:inline-grid;line-height:1;color:var(--ink);text-decoration:none}
+.logo .pmf{font-family:"Archivo Black","Arial Black",Impact,sans-serif;letter-spacing:-.035em;grid-area:1/1}
+.logo .col{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;grid-area:1/1;justify-self:end;align-self:end;white-space:nowrap;color:#5c4515}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);transform:translateY(-100%);transition:transform .5s ease}
+.nav.on{transform:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.nav .logo .pmf{font-size:26px}
+.nav .logo .col{font-size:25px;transform:translate(46%,22%)}
+.nav .logo{padding-right:64px}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,3vw,36px);list-style:none;margin:0;padding:0}
+.nav li{flex:none}
+@media(max-width:600px){.nav li:not(:first-child){display:none}}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;display:inline-block;border-bottom:1px solid transparent}
+.nav ul a:hover,.nav ul a:focus-visible{border-color:var(--ink);outline:none}
+.navreg{font:600 15px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:#5C4515;background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;cursor:pointer;display:inline-block}
+.navreg:hover,.navreg:focus-visible{border-color:currentColor;outline:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 24px 110px}
+.down{position:absolute;left:50%;bottom:28px;width:48px;height:56px;margin-left:-24px;display:grid;place-items:center;color:var(--ink);animation:riseC 1s 1.8s both}
+.down svg{animation:nudge 2.2s 2.8s ease-in-out infinite}
+.down:hover,.down:focus-visible{outline:none;opacity:.6}
+.join{margin-top:clamp(36px,6vh,64px);display:flex;flex-direction:column;align-items:center;gap:28px;animation:rise 1.6s 1.3s cubic-bezier(.2,.7,.2,1) both}
+.cta{font:500 15px/1 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0 8px;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .25s}
+.cta:hover,.cta:focus-visible{text-decoration-color:currentColor;outline:none}
+.cta.inl{display:block;padding:0;margin-top:10px;text-align:left}
+.cta .arr{display:inline-block;margin-right:.45em;text-decoration:none}
+.links{display:flex;flex-direction:column;align-items:center;gap:2px}
+.supporters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 40px;margin:0;padding:0;list-style:none;max-width:900px}
+.supporters:empty{display:none}
+.supporters img{display:block;height:34px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.hero .logo .tagl{grid-area:2/1;justify-self:start;font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:300;font-size:clamp(10px,2.45vw,29px);letter-spacing:0;line-height:1.25;margin-top:2.3em;padding-left:.15em;white-space:nowrap;width:0;overflow:visible;color:var(--ink);animation-delay:.8s}
+.support{margin:clamp(48px,7vh,88px) 0 0;text-align:center;animation:rise 1.6s 1s cubic-bezier(.2,.7,.2,1) both}
+.support p{margin:0 0 22px;font-size:14px;color:var(--mute);letter-spacing:.01em}
+.partners{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);margin:0;padding:0;list-style:none}
+.partners img{display:block;width:auto;max-width:100%}
+.partners .pf{height:clamp(30px,3.4vw,40px)}
+.partners .sc{height:clamp(20px,2.3vw,28px)}
+.partners .hsg{height:clamp(38px,4.2vw,50px)}
+.partners .hwz{height:clamp(26px,2.9vw,34px)}
+.hero .logo{padding-right:clamp(50px,13vw,150px)}
+.hero .logo .pmf{font-size:clamp(72px,21.5vw,260px)}
+.hero .logo .col{font-size:clamp(49px,14.6vw,176px);transform:translate(46%,30%)}
+.hero .logo span{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero .logo .col{animation-delay:.45s}
+@keyframes rise{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes riseC{from{opacity:0}to{opacity:1}}
+</style>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="PMF Collective, back to top"><span class="pmf">PMF</span><span class="col">Collective</span></a>
+    <ul>
+      <li><button type="button" class="navreg" id="regBtn3">Register</button></li>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#how">How</a></li>
+      <li><a href="#what">What</a></li>
+      <li><a href="#who">Who</a></li>
+      <li><a href="#week">Week</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="logo" style="margin:0"><span class="pmf">PMF</span><span class="col">Collective</span><span class="tagl">An initiative for a <u style="text-decoration-thickness:1px;text-underline-offset:.18em">shared language</u> about <b style="font-weight:700">Product-Market Fit</b></span></h1>
+  <div class="support">
+  <p id="sup">Backed by</p>
+  <ul class="partners" aria-labelledby="sup">
+    <li><img class="pf" src="img/partner-pmf-factory.png" alt="PMF Factory"></li>
+    <li><img class="sc" src="img/partner-sictic.png" alt="SICTIC"></li>
+    <li><img class="hsg" src="img/partner-hsg.png" alt="HSG Entrepreneurship, Universität St.Gallen"></li>
+    <li><img class="hwz" src="img/partner-hwz.png" alt="HWZ"></li>
+  </ul>
+  </div>
+  <div class="join">
+    <div class="links">
+      <button class="cta" id="joinBtn" type="button"><span class="arr" aria-hidden="true">»</span>Back this initiative with your logo</button>
+    </div>
+    <ul class="supporters" id="supporters" aria-label="Supporters"></ul>
+  </div>
+  <a class="down" href="#why" aria-label="Scroll down"><svg width="22" height="40" viewBox="0 0 22 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 1v37"/><path d="M1 28l10 10 10-10"/></svg></a>
+</header>
+
+<style>
+dialog.dlg{border:1px solid var(--ink);border-radius:0;padding:0;width:min(460px,calc(100vw - 32px));color:var(--ink);background:#fff}
+dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
+.dlg form{padding:32px;display:grid;gap:18px}
+.dlg h2{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;line-height:1}
+.dlg p{margin:0;font-size:15px;color:#3a3a3a}
+.dlg label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.dlg select{font:16px "Hanken Grotesk",system-ui,sans-serif;padding:0 12px;border:1px solid #bbb;min-height:46px;background:#fff;color:var(--ink)}
+.dlg input[type=text],.dlg input[type=email]{font:16px "Hanken Grotesk",system-ui,sans-serif;padding:12px;border:1px solid #bbb;min-height:46px}
+.dlg input[type=file]{font-size:15px}
+.dlg select:focus-visible,.dlg input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.prev{height:90px;border:1px dashed #ccc;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.prev img{max-height:70px;max-width:80%;object-fit:contain}
+.dlg .st{min-height:1.4em;font-size:14px;color:var(--ink)}
+.dlg .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.btn2{font:500 15px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn2.pri{background:var(--ink);color:#fff}
+.btn2:disabled{opacity:.4;cursor:default}
+.review{border-top:1px solid var(--rule);padding:48px 0;background:var(--soft)}
+.review h2{margin:0 0 6px;font-size:22px}
+.review>.wrap>p{margin:0 0 20px;color:var(--mute);font-size:15px}
+.rv{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
+.rv li{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--rule);padding:12px 16px}
+.rv img{height:40px;width:120px;object-fit:contain}
+.rv span{flex:1 1 160px;font-weight:500}
+.rv .meta{flex:2 1 220px;font-weight:400;color:#3a3a3a;overflow-wrap:anywhere}
+.rvbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.rv .empty{color:var(--mute);font-weight:400}
+</style>
+<dialog class="dlg" id="joinDlg" aria-labelledby="joinTitle">
+  <form id="joinForm" method="dialog">
+    <h2 id="joinTitle">Join as supporter</h2>
+    <p>Upload your organisation's logo. It appears on this page once the PMF Collective team has approved it.</p>
+    <label for="orgName">Organisation name<input type="text" id="orgName" maxlength="80" required autocomplete="organization"></label>
+    <label for="orgLogo">Logo (PNG, SVG, JPG or WebP, up to 2 MB)<input type="file" id="orgLogo" accept="image/png,image/svg+xml,image/jpeg,image/webp" required></label>
+    <div class="prev" id="prev">Preview</div>
+    <p class="st" id="joinSt" role="status"></p>
+    <div class="row"><button type="button" class="btn2" id="joinCancel">Cancel</button><button type="submit" class="btn2 pri" id="joinSend">Submit logo</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="regDlg" aria-labelledby="regTitle">
+  <form id="regForm" method="dialog">
+    <h2 id="regTitle">Review the translation</h2>
+    <p>Register to review the draft translation of the Product-Market Fit milestones. We use your details only to invite you to the review.</p>
+    <label for="regName">Name<input type="text" id="regName" maxlength="100" required autocomplete="name"></label>
+    <label for="regEmail">Email<input type="email" id="regEmail" maxlength="160" required autocomplete="email"></label>
+    <label for="regRole">Role<select id="regRole" required>
+      <option value="">Choose your role</option>
+      <option>Founder</option>
+      <option>Investor</option>
+      <option>Advisor or mentor</option>
+      <option>Accelerator or startup support</option>
+      <option>Academia or research</option>
+      <option>Other</option>
+    </select></label>
+    <p class="st" id="regSt" role="status"></p>
+    <div class="row"><button type="button" class="btn2" id="regCancel">Cancel</button><button type="submit" class="btn2 pri" id="regSend">Register</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="sesDlg" aria-labelledby="sesTitle">
+  <form id="sesForm" method="dialog">
+    <h2 id="sesTitle">PMF Week</h2>
+    <p>Register for one or more online sessions, 11 to 15 January 2027, each 12:15–13:15 CET. We use your details only for the PMF Week.</p>
+    <label for="sesName">Name<input type="text" id="sesName" maxlength="100" required autocomplete="name"></label>
+    <label for="sesEmail">Email<input type="email" id="sesEmail" maxlength="160" required autocomplete="email"></label>
+    <label for="sesRole">Role<select id="sesRole" required>
+      <option value="">Choose your role</option>
+      <option>Founder</option>
+      <option>Investor</option>
+      <option>Advisor or mentor</option>
+      <option>Accelerator or startup support</option>
+      <option>Academia or research</option>
+      <option>Other</option>
+    </select></label>
+    <fieldset id="sesPick">
+      <legend>Sessions</legend>
+      <label class="chk"><input type="checkbox" value="mon"> Mon 11 Jan · A structured method for achieving PMF</label>
+      <label class="chk"><input type="checkbox" value="tue"> Tue 12 Jan · PMF from an investor's perspective</label>
+      <label class="chk"><input type="checkbox" value="wed"> Wed 13 Jan · How to build a flywheel</label>
+      <label class="chk"><input type="checkbox" value="thu"> Thu 14 Jan · Fireside chat</label>
+      <label class="chk"><input type="checkbox" value="fri"> Fri 15 Jan · How to pivot</label>
+    </fieldset>
+    <p class="st" id="sesSt" role="status"></p>
+    <div class="row"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
+  </form>
+</dialog>
+
+<section class="review" id="review" hidden aria-labelledby="revTitle">
+  <div class="wrap">
+    <h2 id="revTitle">Supporter logos to review</h2>
+    <p>Only you and editors see this panel. Approved logos appear on the opening screen; registrations stay private here.</p>
+    <ul class="rv" id="pending"></ul>
+    <h2>Approved</h2>
+    <p>Remove a logo to take it off the page.</p>
+    <ul class="rv" id="approved"></ul>
+    <h2>Registrations for the review</h2>
+    <div class="rvbar"><button type="button" class="btn2" id="regCopy">Copy all as CSV</button><span class="st" id="regCopySt" role="status"></span></div>
+    <ul class="rv" id="regs"></ul>
+    <h2>PMF Week registrations</h2>
+    <div class="rvbar"><button type="button" class="btn2" id="sesCopy">Copy all as CSV</button><span class="st" id="sesCount" role="status"></span></div>
+    <ul class="rv" id="sesList"></ul>
+  </div>
+</section>
+
+<style>
+.sec{border-top:1px solid var(--rule);padding:clamp(72px,10vw,140px) 0}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}
+.h{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:clamp(64px,9vw,120px);line-height:.9;margin:0;position:sticky;top:100px}
+.lead{font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:400;margin:0 0 28px;text-wrap:balance;max-width:24em}
+.body p{max-width:62ch;margin:0 0 18px;color:#2a2a2a}
+.k{font-family:"Archivo Black","Arial Black",sans-serif;letter-spacing:-.01em}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.h{position:static}}
+</style>
+<section class="sec" id="why">
+  <div class="wrap grid">
+    <h2 class="h">Why</h2>
+    <div class="body">
+      <p class="lead"><b style="font-weight:700">Product-Market Fit</b> (PMF) is widely regarded as one of the most important milestones for a startup. Yet the term is overused and often misunderstood.</p>
+      <p>When founders and investors say “We have PMF,” they often mean different things. For some, the milestone is the first paying customer. For others, it is repeatable demand in a market where the company can grow profitably.</p>
+      <p>The difference matters as soon as someone has to make a decision. A founder may use “We have PMF” to celebrate a first sale. An investor may hear it as a reason to fund a larger sales team. Without a common understanding, the term offers little guidance at precisely the moment when founders, investors and advisors need it most. If that misunderstanding leads a startup to make the wrong decision, the consequences like premature scaling can be fatal for the company.</p>
+    </div>
+  </div>
+</section>
+<style>
+.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 20px;padding:22px 0;border-top:1px solid var(--rule);counter-increment:s}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-family:"Archivo Black","Arial Black",sans-serif;font-size:28px;line-height:1.1}
+.steps b{display:block;font-weight:600;font-size:19px;margin-bottom:4px}
+.steps span{color:#3a3a3a;font-size:16px}
+</style>
+<section class="sec" id="how">
+  <div class="wrap grid">
+    <h2 class="h">How</h2>
+    <div class="body">
+      <p class="lead">A shared translation, written with the ecosystem, not handed to it.</p>
+      <ol class="steps">
+        <li><div><b>A first draft with domain experts</b><span>A selected group of recognized experts drafts plain-language translations of each term.</span></div></li>
+        <li><div><b>An open discussion</b><span>Founders, investors and advisors shape the final wording and test it against real decisions, especially where experienced people read the same evidence differently.</span><button class="cta inl" id="regBtn2" type="button"><span class="arr" aria-hidden="true">»</span>Register for review of the translation</button></div></li>
+        <li><div><b>Accessible for everyone</b><span>The translations are published openly in one place, free for anyone to read, use and reference.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps.alpha li::before{content:counter(s,lower-alpha) ")"}
+</style>
+<section class="sec" id="what">
+  <div class="wrap grid">
+    <h2 class="h">What</h2>
+    <div class="body">
+      <p class="lead">One shared language about <span style="white-space:nowrap">Product-Market Fit</span></p>
+      <ol class="steps alpha">
+        <li><div><b>Giving an important milestone a shared meaning.</b><span>A shared meaning would help founders, investors and startup supporters distinguish between initial demand, demonstrated customer value and readiness to scale. Each supports a different decision.</span></div></li>
+        <li><div><b>Giving founders clearer guidance on their next steps.</b><span>Knowing which milestone they have reached helps founders decide where to focus next.</span></div></li>
+        <li><div><b>Aligning plans and expectations.</b><span>Founders and investors agree on what has been proven and what the next step requires, before a hire or an investment.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:8px}
+.p{padding:28px 24px 30px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-rows:auto auto 1fr auto;gap:4px}
+.p:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--rule)}
+.ph{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin-bottom:16px;background:var(--soft);filter:grayscale(1)}
+.p h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.p .r{color:var(--mute);font-size:15px;margin:0 0 16px}
+.p a{font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;align-self:end;justify-self:start;border-bottom:1px solid var(--ink)}
+.p a:hover,.p a:focus-visible{outline:none;opacity:.6}
+@media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.p:not(:nth-child(3n+1)){padding-left:0;border-left:0}.p:nth-child(2n){padding-left:24px;border-left:1px solid var(--rule)}}
+@media(max-width:520px){.people{grid-template-columns:minmax(0,1fr)}.p:nth-child(2n){padding-left:0;border-left:0}}
+</style>
+<section class="sec" id="who">
+  <div class="wrap grid">
+    <h2 class="h">Who</h2>
+    <div class="body">
+      <p class="lead">Founders, operators and ecosystem builders who want the term to mean one thing.</p>
+      <div class="people" id="people"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sched{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--ink)}
+.sched li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.sched .d{font-family:"Archivo Black","Arial Black",sans-serif;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+.sched .d small{display:block;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:6px;white-space:nowrap}
+.sched b{display:block;font-weight:600;font-size:19px;line-height:1.3}
+.sched .who{color:#3a3a3a;font-size:16px}
+.wk-cta{margin-top:28px}
+.h .bonus{display:block;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.2;margin:0 0 14px 4px;color:#5C4515}
+.wkmeta{margin:-8px 0 22px;font-size:16px;font-weight:600}
+.wk-cta .cta{padding-left:0}
+.dlg fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.dlg legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.dlg .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.35}
+.dlg .chk input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#0a0a0a}
+@media(max-width:600px){.sched li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="week">
+  <div class="wrap grid">
+    <h2 class="h"><span class="bonus">Bonus</span>Week</h2>
+    <div class="body">
+      <p class="lead"><b style="font-weight:700">Bonus:</b> One week to raise awareness of the importance of <span style="white-space:nowrap">Product-Market Fit</span>, for founders, investors and ecosystem supporters.</p>
+      <p class="wkmeta">11–15 January 2027 · Online · 12:15–13:15 CET each day</p>
+      <ol class="sched">
+        <li><div class="d">Mon 11 Jan<small>12:15–13:15</small></div><div><b>A structured method for achieving PMF</b><span class="who">with Michael Sauter</span></div></li>
+        <li><div class="d">Tue 12 Jan<small>12:15–13:15</small></div><div><b>PMF from an investor's perspective</b><span class="who">with Thomas Dübendorfer</span></div></li>
+        <li><div class="d">Wed 13 Jan<small>12:15–13:15</small></div><div><b>How to build a flywheel</b><span class="who">with Björn Schäfer</span></div></li>
+        <li><div class="d">Thu 14 Jan<small>12:15–13:15</small></div><div><b>Fireside chat: The PMF journey of …</b><span class="who">with Saša Filipović</span></div></li>
+        <li><div class="d">Fri 15 Jan<small>12:15–13:15</small></div><div><b>How to pivot</b><span class="who">with Stefan Zanetti</span></div></li>
+      </ol>
+      <div class="wk-cta"><button class="cta" id="sesBtn" type="button"><span class="arr" aria-hidden="true">»</span>Register for sessions</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--rule);padding:clamp(64px,9vw,120px) 0 40px;text-align:center}
+.foot .logo{padding-right:clamp(30px,6vw,70px)}
+.foot .logo .pmf{font-size:clamp(56px,9vw,96px)}
+.foot .logo .col{font-size:clamp(42px,6.4vw,68px);transform:translate(46%,30%)}
+.foot small{display:block;margin-top:72px;color:var(--mute);font-size:13px}
+</style>
+<footer class="foot">
+  <a class="logo" href="#top" aria-label="PMF Collective, back to top"><span class="pmf">PMF</span><span class="col">Collective</span></a>
+  <small>© 2026 PMF Collective · An initiative for a shared language about Product-Market Fit</small>
+</footer>
+
+<script>
+{
+  const P=[
+    ["Michael Sauter","Founder of PMF Factory","img/michael-sauter.jpg","https://www.linkedin.com/in/michael-sauter-81852332/"],
+    ["Boris Manhart","Founder of Growth Unltd.","img/boris-manhart.jpg","https://www.linkedin.com/in/borismanhart/"],
+    ["Björn Schäfer","Founder of Rowing8","img/bjoern-schaefer.jpg","https://www.linkedin.com/search/results/people/?keywords=Bj%C3%B6rn%20Sch%C3%A4fer%20Rowing8"],
+    ["Eric Aplyn","CEO at Allthings","img/eric-aplyn.jpg","https://www.linkedin.com/in/eric-aplyn/"],
+    ["Thomas Dübendorfer","President at SICTIC","img/thomas-duebendorfer.jpg","https://www.linkedin.com/in/duebendorfer/"],
+    ["Saša Filipović","Project Manager, HSG Entrepreneurship","img/sasa-filipovic.jpg","https://www.linkedin.com/in/sasafilipovic/"]
+  ];
+  document.getElementById('people').innerHTML=P.map(p=>`<div class="p"><img class="ph" src="${p[2]}" alt="Portrait of ${p[0]}" width="96" height="96" loading="lazy"><h3>${p[0]}</h3><p class="r">${p[1]}</p><a href="${p[3]}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div>`).join('');
+
+  const nav=document.getElementById('nav');
+  const hero=document.getElementById('top');
+  const io=new IntersectionObserver(e=>{nav.classList.toggle('on',!e[0].isIntersecting)},{threshold:.35});
+  io.observe(hero);
+}
+</script>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const dlg=$('joinDlg'),form=$('joinForm'),st=$('joinSt'),send=$('joinSend'),file=$('orgLogo'),nameIn=$('orgName'),prev=$('prev');
+  const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_.~:@+-]{1,200}$/.test(v);
+  const blob=id=>'/_blob/'+id;
+  let db=null,assets=null,user=null,uid=null,ready=null,prevUrl=null;
+
+  function logoLi(d){
+    const li=document.createElement('li');const im=document.createElement('img');
+    im.src=blob(d.assetId);im.alt=String(d.name||'Supporter');im.loading='lazy';li.append(im);return li;
+  }
+  function open(){
+    st.textContent='';send.disabled=false;
+    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+    ready.then(async()=>{
+      if(!assets||!db||!uid){st.textContent='Uploading is not available here. Please open this page through its claude.ai link while signed in.';send.disabled=true;return;}
+      try{const s=await db.doc('submissions/'+uid).get();if(s.exists)st.textContent='You already sent a logo. Sending a new one replaces it.';}catch(e){}
+    });
+  }
+  function close(){if(dlg.open)dlg.close();else dlg.removeAttribute('open');}
+  $('joinBtn').addEventListener('click',open);
+  $('joinCancel').addEventListener('click',close);
+  file.addEventListener('change',()=>{
+    if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=null;prev.replaceChildren();
+    const f=file.files[0];if(!f){prev.textContent='Preview';return;}
+    prevUrl=URL.createObjectURL(f);const im=document.createElement('img');im.src=prevUrl;im.alt='';prev.append(im);
+  });
+  form.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const f=file.files[0],name=nameIn.value.trim();
+    if(!name||!f){st.textContent='Please add a name and a logo.';return;}
+    if(!/^image\/(png|svg\+xml|jpeg|webp)$/.test(f.type)){st.textContent='Please choose a PNG, SVG, JPG or WebP file.';return;}
+    if(f.size>2*1024*1024){st.textContent='The file is larger than 2 MB.';return;}
+    if(!assets||!db||!uid){st.textContent='Uploading is not available here.';return;}
+    send.disabled=true;st.textContent='Uploading…';
+    try{
+      const a=await assets.upload(f);
+      await db.doc('submissions/'+uid).set({assetId:a.id,name:name.slice(0,80),at:Date.now()});
+      st.textContent='Thank you! Your logo will appear once it has been approved.';
+      form.reset();prev.textContent='Preview';
+      setTimeout(close,2500);
+    }catch(e){
+      st.textContent=e&&e.code==='quota_exceeded'?'The logo list is full right now. Please try again later.':'Sorry, that did not work. Please try again.';
+      send.disabled=false;
+    }
+  });
+
+  const rdlg=$('regDlg'),rform=$('regForm'),rst=$('regSt'),rsend=$('regSend');
+  const rClose=()=>{if(rdlg.open)rdlg.close();else rdlg.removeAttribute('open');};
+  const regOpen=()=>{
+    rst.textContent='';rsend.disabled=false;
+    if(typeof rdlg.showModal==='function')rdlg.showModal();else rdlg.setAttribute('open','');
+    ready.then(async()=>{
+      if(!db||!uid){rst.textContent='Registration is not available here. Please open this page through its claude.ai link while signed in.';rsend.disabled=true;return;}
+      try{const s=await db.doc('registrations/'+uid).get();if(s.exists){const d=s.data();$('regName').value=d.name||'';$('regEmail').value=d.email||'';$('regRole').value=d.role||'';rst.textContent='You are already registered. You can update your details.';}}catch(e){}
+    });
+  };
+  $('regCancel').addEventListener('click',rClose);
+  $('regBtn2').addEventListener('click',regOpen);
+  $('regBtn3').addEventListener('click',regOpen);
+  rform.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const name=$('regName').value.trim(),email=$('regEmail').value.trim(),role=$('regRole').value;
+    if(!name||!email||!role){rst.textContent='Please fill in name, email and role.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){rst.textContent='Please enter a valid email address.';return;}
+    if(!db||!uid){rst.textContent='Registration is not available here.';return;}
+    rsend.disabled=true;rst.textContent='Saving…';
+    try{
+      await db.doc('registrations/'+uid).set({name:name.slice(0,100),email:email.slice(0,160),role:role.slice(0,60),at:Date.now()});
+      rst.textContent='Thank you for registering! We will be in touch about the review.';
+      setTimeout(rClose,2500);
+    }catch(e){rst.textContent='Sorry, that did not work. Please try again.';rsend.disabled=false;}
+  });
+
+  const SES={mon:'Mon 11 Jan',tue:'Tue 12 Jan',wed:'Wed 13 Jan',thu:'Thu 14 Jan',fri:'Fri 15 Jan'};
+  const sdlg=$('sesDlg'),sform=$('sesForm'),sst=$('sesSt'),ssend=$('sesSend');
+  const boxes=[...document.querySelectorAll('#sesPick input')];
+  const sClose=()=>{if(sdlg.open)sdlg.close();else sdlg.removeAttribute('open');};
+  $('sesBtn').addEventListener('click',()=>{
+    sst.textContent='';ssend.disabled=false;
+    if(typeof sdlg.showModal==='function')sdlg.showModal();else sdlg.setAttribute('open','');
+    ready.then(async()=>{
+      if(!db||!uid){sst.textContent='Registration is not available here. Please open this page through its claude.ai link while signed in.';ssend.disabled=true;return;}
+      try{const s=await db.doc('sessions/'+uid).get();if(s.exists){const d=s.data();$('sesName').value=d.name||'';$('sesEmail').value=d.email||'';$('sesRole').value=d.role||'';const p=Array.isArray(d.sessions)?d.sessions:[];boxes.forEach(b=>b.checked=p.includes(b.value));sst.textContent='You are already registered. You can change your sessions.';}}catch(e){}
+    });
+  });
+  $('sesCancel').addEventListener('click',sClose);
+  sform.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const name=$('sesName').value.trim(),email=$('sesEmail').value.trim(),role=$('sesRole').value;
+    const picks=boxes.filter(b=>b.checked).map(b=>b.value);
+    if(!name||!email||!role){sst.textContent='Please fill in name, email and role.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){sst.textContent='Please enter a valid email address.';return;}
+    if(!picks.length){sst.textContent='Please choose at least one session.';return;}
+    if(!db||!uid){sst.textContent='Registration is not available here.';return;}
+    ssend.disabled=true;sst.textContent='Saving…';
+    try{
+      await db.doc('sessions/'+uid).set({name:name.slice(0,100),email:email.slice(0,160),role:role.slice(0,60),sessions:picks,at:Date.now()});
+      sst.textContent='Thank you! You are registered for '+picks.length+(picks.length===1?' session.':' sessions.');
+      setTimeout(sClose,2500);
+    }catch(e){sst.textContent='Sorry, that did not work. Please try again.';ssend.disabled=false;}
+  });
+
+  async function start(){
+    const cl=window.claude;
+    if(!cl||typeof cl.use!=='function')return;
+    [db,assets,user]=await Promise.all([cl.use('db'),cl.use('assets'),cl.use('user')]);
+    if(user)uid=await user.id();
+    if(!db)return;
+    const sup=$('supporters'),pend=$('pending'),appr=$('approved');
+    let approved=[],isEd=false;
+    db.collection('supporters').orderBy('at').onSnapshot(s=>{
+      approved=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>okId(d.assetId));
+      sup.replaceChildren(...approved.map(logoLi));
+      if(isEd)renderApproved();
+    },()=>{});
+    isEd=user?!!(await user.canEdit()):false;
+    if(!isEd)return;
+    $('review').hidden=false;
+    const row=(d,btns)=>{
+      const li=logoLi(d);const sp=document.createElement('span');sp.textContent=String(d.name||'Unnamed');li.append(sp);
+      for(const [label,fn,pri] of btns){const b=document.createElement('button');b.type='button';b.className='btn2'+(pri?' pri':'');b.textContent=label;
+        b.addEventListener('click',async()=>{b.disabled=true;try{await fn();}catch(e){b.disabled=false;}});li.append(b);}
+      return li;
+    };
+    const empty=t=>{const li=document.createElement('li');const sp=document.createElement('span');sp.className='empty';sp.textContent=t;li.append(sp);return li;};
+    function renderApproved(){
+      appr.replaceChildren(...(approved.length?approved.map(d=>row(d,[['Remove',async()=>{await db.doc('supporters/'+d.id).delete();try{await assets?.delete(d.assetId);}catch(e){}}]])):[empty('No approved logos yet.')]));
+    }
+    renderApproved();
+    let regs=[];
+    const regUl=$('regs');
+    db.collection('registrations').orderBy('at').onSnapshot(s=>{
+      regs=s.docs.map(d=>({id:d.id,...d.data()}));
+      regUl.replaceChildren(...(regs.length?regs.map(d=>{
+        const li=document.createElement('li');
+        const n=document.createElement('span');n.textContent=String(d.name||'');
+        const m=document.createElement('span');m.className='meta';
+        m.textContent=String(d.email||'')+' · '+String(d.role||'')+(d.at?' · '+new Date(d.at).toLocaleDateString():'');
+        const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='Delete';
+        b.addEventListener('click',async()=>{b.disabled=true;try{await db.doc('registrations/'+d.id).delete();}catch(e){b.disabled=false;}});
+        li.append(n,m,b);return li;
+      }):[empty('No registrations yet.')]));
+    },()=>{});
+    $('regCopy').addEventListener('click',async()=>{
+      const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+      const csv=['Name,Email,Role,Registered'].concat(regs.map(d=>[d.name,d.email,d.role,d.at?new Date(d.at).toLocaleDateString():''].map(q).join(','))).join('\n');
+      try{await navigator.clipboard.writeText(csv);$('regCopySt').textContent=regs.length+' registrations copied.';}
+      catch(e){$('regCopySt').textContent='Copying was blocked by the browser.';}
+    });
+    let ses=[];
+    const sesUl=$('sesList');
+    db.collection('sessions').orderBy('at').onSnapshot(s=>{
+      ses=s.docs.map(d=>({id:d.id,...d.data()}));
+      const cnt=Object.keys(SES).map(k=>SES[k]+': '+ses.filter(d=>Array.isArray(d.sessions)&&d.sessions.includes(k)).length);
+      $('sesCount').textContent=ses.length?cnt.join(' · '):'';
+      sesUl.replaceChildren(...(ses.length?ses.map(d=>{
+        const li=document.createElement('li');
+        const n=document.createElement('span');n.textContent=String(d.name||'');
+        const m=document.createElement('span');m.className='meta';
+        const p=(Array.isArray(d.sessions)?d.sessions:[]).map(k=>SES[k]||'').filter(Boolean).join(', ');
+        m.textContent=String(d.email||'')+' · '+String(d.role||'')+' · '+p;
+        const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='Delete';
+        b.addEventListener('click',async()=>{b.disabled=true;try{await db.doc('sessions/'+d.id).delete();}catch(e){b.disabled=false;}});
+        li.append(n,m,b);return li;
+      }):[empty('No session registrations yet.')]));
+    },()=>{});
+    $('sesCopy').addEventListener('click',async()=>{
+      const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+      const keys=Object.keys(SES);
+      const head=['Name','Email','Role'].concat(keys.map(k=>SES[k]),['Registered']).map(q).join(',');
+      const rows=ses.map(d=>[d.name,d.email,d.role].concat(keys.map(k=>Array.isArray(d.sessions)&&d.sessions.includes(k)?'yes':''),[d.at?new Date(d.at).toLocaleDateString():'']).map(q).join(','));
+      try{await navigator.clipboard.writeText([head].concat(rows).join('\n'));$('sesCount').textContent=ses.length+' registrations copied.';}
+      catch(e){$('sesCount').textContent='Copying was blocked by the browser.';}
+    });
+    db.collection('submissions').onSnapshot(s=>{
+      const list=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>okId(d.assetId));
+      pend.replaceChildren(...(list.length?list.map(d=>row(d,[
+        ['Approve',async()=>{await db.doc('supporters/'+d.id).set({assetId:d.assetId,name:String(d.name||'').slice(0,80),at:Date.now()});await db.doc('submissions/'+d.id).delete();},true],
+        ['Reject',async()=>{await db.doc('submissions/'+d.id).delete();try{await assets?.delete(d.assetId);}catch(e){}}]
+      ])):[empty('No logos waiting for review.')]));
+    },()=>{});
+  }
+  ready=start().catch(()=>{});
+}
+</script>
+</body>
+</html>
