@@ -165,60 +165,70 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .rv .empty{color:var(--mute);font-weight:400}
 </style>
 <dialog class="dlg" id="joinDlg" aria-labelledby="joinTitle">
-  <form id="joinForm" method="dialog">
+  <div class="dlgin">
     <h2 id="joinTitle">Join as supporter</h2>
-    <p>Upload your organisation's logo. It appears on this page once the PMF Collective team has approved it.</p>
-    <label for="orgName">Organisation name<input type="text" id="orgName" maxlength="80" required autocomplete="organization"></label>
-    <label for="orgLogo">Logo (PNG, SVG, JPG or WebP, up to 2 MB)<input type="file" id="orgLogo" accept="image/png,image/svg+xml,image/jpeg,image/webp" required></label>
-    <div class="prev" id="prev">Preview</div>
-    <p class="st" id="joinSt" role="status"></p>
-    <div class="row"><button type="button" class="btn2" id="joinCancel">Cancel</button><button type="submit" class="btn2 pri" id="joinSend">Submit logo</button></div>
-  </form>
+    <p>Send us your organisation's logo. It appears on this page once the PMF Collective team has approved it.</p>
+    <div class="hsbox" id="hsLogo"><p class="st" id="joinSt" role="status">Loading the form…</p></div>
+    <div class="row"><button type="button" class="btn2" id="joinCancel">Close</button></div>
+  </div>
 </dialog>
 
 <dialog class="dlg" id="regDlg" aria-labelledby="regTitle">
-  <form id="regForm" method="dialog">
+  <form id="regForm" method="dialog" novalidate>
     <h2 id="regTitle">Review the translation</h2>
-    <p>Register to review the draft translation of the Product-Market Fit milestones. We use your details only to invite you to the review.</p>
-    <label for="regName">Name<input type="text" id="regName" maxlength="100" required autocomplete="name"></label>
+    <p>Register and we will send you the draft translation of the Product-Market Fit milestones for review.</p>
+    <div class="two">
+      <label for="regFirst">First name<input type="text" id="regFirst" maxlength="100" required autocomplete="given-name"></label>
+      <label for="regLast">Last name<input type="text" id="regLast" maxlength="100" required autocomplete="family-name"></label>
+    </div>
     <label for="regEmail">Email<input type="email" id="regEmail" maxlength="160" required autocomplete="email"></label>
-    <label for="regRole">Role<select id="regRole" required>
-      <option value="">Choose your role</option>
-      <option>Founder</option>
-      <option>Investor</option>
-      <option>Advisor or mentor</option>
-      <option>Accelerator or startup support</option>
-      <option>Academia or research</option>
-      <option>Other</option>
-    </select></label>
+    <fieldset id="regType">
+      <legend>I am (choose all that apply)</legend>
+      <label class="chk"><input type="checkbox" name="type" value="Early Stage Startup"> Early Stage Startup</label>
+      <label class="chk"><input type="checkbox" name="type" value="Later Stage Startup"> Later Stage Startup</label>
+      <label class="chk"><input type="checkbox" name="type" value="Scale Up"> Scale Up</label>
+      <label class="chk"><input type="checkbox" name="type" value="Serial Entrepreneur"> Serial Entrepreneur</label>
+      <label class="chk"><input type="checkbox" name="type" value="Investor"> Investor</label>
+      <label class="chk"><input type="checkbox" name="type" value="Board Member"> Board Member</label>
+      <label class="chk"><input type="checkbox" name="type" value="Services Provider"> Services Provider</label>
+      <label class="chk"><input type="checkbox" name="type" value="Public Organization"> Public Organization</label>
+    </fieldset>
+    <label class="chk"><input type="checkbox" id="regComms"> I agree to receive other communications from pmf-factory.com.</label>
+    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. You can unsubscribe from these communications at any time.</p>
     <p class="st" id="regSt" role="status"></p>
     <div class="row"><button type="button" class="btn2" id="regCancel">Cancel</button><button type="submit" class="btn2 pri" id="regSend">Register</button></div>
   </form>
 </dialog>
 
 <dialog class="dlg" id="sesDlg" aria-labelledby="sesTitle">
-  <form id="sesForm" method="dialog">
+  <form id="sesForm" method="dialog" novalidate>
     <h2 id="sesTitle">PMF Week</h2>
-    <p>Register for one or more online sessions, 11 to 15 January 2027, each 12:15–13:15 CET. We use your details only for the PMF Week.</p>
-    <label for="sesName">Name<input type="text" id="sesName" maxlength="100" required autocomplete="name"></label>
+    <p>Register for the free online sessions, 11 to 15 January 2027, each 12:15–13:15 CET.</p>
+    <div class="two">
+      <label for="sesFirst">First name<input type="text" id="sesFirst" maxlength="100" required autocomplete="given-name"></label>
+      <label for="sesLast">Last name<input type="text" id="sesLast" maxlength="100" required autocomplete="family-name"></label>
+    </div>
     <label for="sesEmail">Email<input type="email" id="sesEmail" maxlength="160" required autocomplete="email"></label>
-    <label for="sesRole">Role<select id="sesRole" required>
-      <option value="">Choose your role</option>
-      <option>Founder</option>
-      <option>Investor</option>
-      <option>Advisor or mentor</option>
-      <option>Accelerator or startup support</option>
-      <option>Academia or research</option>
-      <option>Other</option>
-    </select></label>
     <fieldset id="sesPick">
       <legend>Sessions</legend>
-      <label class="chk"><input type="checkbox" value="mon"> Mon 11 Jan · A structured method for achieving PMF</label>
-      <label class="chk"><input type="checkbox" value="tue"> Tue 12 Jan · PMF from an investor's perspective</label>
-      <label class="chk"><input type="checkbox" value="wed"> Wed 13 Jan · How to build a flywheel</label>
-      <label class="chk"><input type="checkbox" value="thu"> Thu 14 Jan · Fireside chat</label>
-      <label class="chk"><input type="checkbox" value="fri"> Fri 15 Jan · How to pivot</label>
+      <label class="chk"><input type="checkbox" value="Mon 11 Jan"> Mon 11 Jan · A structured method for achieving PMF</label>
+      <label class="chk"><input type="checkbox" value="Tue 12 Jan"> Tue 12 Jan · PMF from an investor's perspective</label>
+      <label class="chk"><input type="checkbox" value="Wed 13 Jan"> Wed 13 Jan · How to build a flywheel</label>
+      <label class="chk"><input type="checkbox" value="Thu 14 Jan"> Thu 14 Jan · Fireside chat: The PMF journey of …</label>
+      <label class="chk"><input type="checkbox" value="Fri 15 Jan"> Fri 15 Jan · How to pivot</label>
     </fieldset>
+    <fieldset id="sesType" class="grid2">
+      <legend>I am (optional)</legend>
+      <label class="chk"><input type="checkbox" value="Early Stage Startup"> Early Stage Startup</label>
+      <label class="chk"><input type="checkbox" value="Later Stage Startup"> Later Stage Startup</label>
+      <label class="chk"><input type="checkbox" value="Scale Up"> Scale Up</label>
+      <label class="chk"><input type="checkbox" value="Serial Entrepreneur"> Serial Entrepreneur</label>
+      <label class="chk"><input type="checkbox" value="Investor"> Investor</label>
+      <label class="chk"><input type="checkbox" value="Board Member"> Board Member</label>
+      <label class="chk"><input type="checkbox" value="Services Provider"> Services Provider</label>
+      <label class="chk"><input type="checkbox" value="Public Organization"> Public Organization</label>
+    </fieldset>
+    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested.</p>
     <p class="st" id="sesSt" role="status"></p>
     <div class="row"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
   </form>
@@ -227,17 +237,11 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 <section class="review" id="review" hidden aria-labelledby="revTitle">
   <div class="wrap">
     <h2 id="revTitle">Supporter logos to review</h2>
-    <p>Only you and editors see this panel. Approved logos appear on the opening screen; registrations stay private here.</p>
+    <p>Only you and editors see this panel. Logo submissions, review and PMF Week registrations now go to HubSpot.</p>
     <ul class="rv" id="pending"></ul>
     <h2>Approved</h2>
     <p>Remove a logo to take it off the page.</p>
     <ul class="rv" id="approved"></ul>
-    <h2>Registrations for the review</h2>
-    <div class="rvbar"><button type="button" class="btn2" id="regCopy">Copy all as CSV</button><span class="st" id="regCopySt" role="status"></span></div>
-    <ul class="rv" id="regs"></ul>
-    <h2>PMF Week registrations</h2>
-    <div class="rvbar"><button type="button" class="btn2" id="sesCopy">Copy all as CSV</button><span class="st" id="sesCount" role="status"></span></div>
-    <ul class="rv" id="sesList"></ul>
   </div>
 </section>
 
@@ -334,6 +338,28 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .wk-cta .cta{padding-left:0}
 .dlg fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .dlg legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.dlgin{padding:32px;display:grid;gap:18px;max-height:calc(100dvh - 40px);overflow-y:auto}
+.hsbox form{display:grid;gap:16px;padding:0;max-height:none;overflow:visible}
+.hsbox fieldset{border:0;margin:0;padding:0;max-width:none!important}
+.hsbox .hs-form-field{display:grid;gap:6px}
+.hsbox .hs-form-field>label{display:block;font-size:14px;font-weight:600}
+.hsbox .hs-form-required{color:var(--mute);margin-left:2px}
+.hsbox .hs-field-desc{font-size:13px;color:var(--mute)}
+.hsbox .input{margin:0!important}
+.hsbox .hs-input[type=text],.hsbox .hs-input[type=email]{width:100%!important;box-sizing:border-box;font:16px "Hanken Grotesk",system-ui,sans-serif;padding:12px;border:1px solid #bbb;min-height:46px;background:#fff;color:var(--ink)}
+.hsbox .hs-input[type=file]{font-size:15px;max-width:100%}
+.hsbox .hs-input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.hsbox ul.hs-error-msgs{list-style:none;margin:4px 0 0;padding:0;font-size:13px;color:#9b1c1c}
+.hsbox .legal-consent-container{font-size:13px;line-height:1.45;color:var(--mute)}
+.hsbox .hs_submit .actions{display:flex;justify-content:flex-end}
+.hsbox .hs-button{font:500 15px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;-webkit-appearance:none;border-radius:0}
+.hsbox .hs-button:hover,.hsbox .hs-button:focus-visible{background:#fff;color:var(--ink)}
+.hsbox .submitted-message{font-size:16px;line-height:1.5}
+.dlg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dlg .fine{font-size:13px;line-height:1.45;color:var(--mute)}
+#regType,#sesType{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+@media(max-width:480px){.dlg .two,#regType,#sesType{grid-template-columns:minmax(0,1fr)}}
+.dlg form{max-height:calc(100dvh - 40px);overflow-y:auto}
 .dlg .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.35}
 .dlg .chk input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#0a0a0a}
 @media(max-width:600px){.sched li{grid-template-columns:minmax(0,1fr)}}
@@ -422,105 +448,110 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 <script>
 {
   const $=id=>document.getElementById(id);
-  const dlg=$('joinDlg'),form=$('joinForm'),st=$('joinSt'),send=$('joinSend'),file=$('orgLogo'),nameIn=$('orgName'),prev=$('prev');
   const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_.~:@+-]{1,200}$/.test(v);
   const blob=id=>'/_blob/'+id;
-  let db=null,assets=null,user=null,uid=null,ready=null,prevUrl=null;
+  let db=null,assets=null,user=null,uid=null,ready=null;
 
   function logoLi(d){
     const li=document.createElement('li');const im=document.createElement('img');
     im.src=blob(d.assetId);im.alt=String(d.name||'Supporter');im.loading='lazy';li.append(im);return li;
   }
+  const dlg=$('joinDlg'),st=$('joinSt');
+  let hsLoading=null;
+  function loadLogoForm(){
+    if(hsLoading)return hsLoading;
+    hsLoading=new Promise((res,rej)=>{
+      const go=()=>{try{window.hbspt.forms.create({region:'eu1',portalId:'144176746',formId:'529204c8-8041-456e-8571-39f963497fe2',target:'#hsLogo',css:''});res();}catch(e){rej(e);}};
+      if(window.hbspt&&window.hbspt.forms){go();return;}
+      const sc=document.createElement('script');sc.src='https://js-eu1.hsforms.net/forms/embed/v2.js';sc.charset='utf-8';sc.async=true;
+      sc.onload=go;sc.onerror=()=>rej(new Error('load'));document.head.append(sc);
+      setTimeout(()=>rej(new Error('timeout')),10000);
+    }).catch(()=>{hsLoading=null;st.textContent='The form could not be loaded. Please check your connection or try again later.';});
+    return hsLoading;
+  }
   function open(){
-    st.textContent='';send.disabled=false;
     if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
-    ready.then(async()=>{
-      if(!assets||!db||!uid){st.textContent='Uploading is not available here. Please open this page through its claude.ai link while signed in.';send.disabled=true;return;}
-      try{const s=await db.doc('submissions/'+uid).get();if(s.exists)st.textContent='You already sent a logo. Sending a new one replaces it.';}catch(e){}
-    });
+    loadLogoForm();
   }
   function close(){if(dlg.open)dlg.close();else dlg.removeAttribute('open');}
   $('joinBtn').addEventListener('click',open);
   $('joinCancel').addEventListener('click',close);
-  file.addEventListener('change',()=>{
-    if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=null;prev.replaceChildren();
-    const f=file.files[0];if(!f){prev.textContent='Preview';return;}
-    prevUrl=URL.createObjectURL(f);const im=document.createElement('img');im.src=prevUrl;im.alt='';prev.append(im);
-  });
-  form.addEventListener('submit',async ev=>{
-    ev.preventDefault();
-    const f=file.files[0],name=nameIn.value.trim();
-    if(!name||!f){st.textContent='Please add a name and a logo.';return;}
-    if(!/^image\/(png|svg\+xml|jpeg|webp)$/.test(f.type)){st.textContent='Please choose a PNG, SVG, JPG or WebP file.';return;}
-    if(f.size>2*1024*1024){st.textContent='The file is larger than 2 MB.';return;}
-    if(!assets||!db||!uid){st.textContent='Uploading is not available here.';return;}
-    send.disabled=true;st.textContent='Uploading…';
-    try{
-      const a=await assets.upload(f);
-      await db.doc('submissions/'+uid).set({assetId:a.id,name:name.slice(0,80),at:Date.now()});
-      st.textContent='Thank you! Your logo will appear once it has been approved.';
-      form.reset();prev.textContent='Preview';
-      setTimeout(close,2500);
-    }catch(e){
-      st.textContent=e&&e.code==='quota_exceeded'?'The logo list is full right now. Please try again later.':'Sorry, that did not work. Please try again.';
-      send.disabled=false;
-    }
-  });
 
   const rdlg=$('regDlg'),rform=$('regForm'),rst=$('regSt'),rsend=$('regSend');
   const rClose=()=>{if(rdlg.open)rdlg.close();else rdlg.removeAttribute('open');};
+  const HS_URL='https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/f42e88af-336e-4822-8a15-11782f27fc39';
   const regOpen=()=>{
     rst.textContent='';rsend.disabled=false;
     if(typeof rdlg.showModal==='function')rdlg.showModal();else rdlg.setAttribute('open','');
-    ready.then(async()=>{
-      if(!db||!uid){rst.textContent='Registration is not available here. Please open this page through its claude.ai link while signed in.';rsend.disabled=true;return;}
-      try{const s=await db.doc('registrations/'+uid).get();if(s.exists){const d=s.data();$('regName').value=d.name||'';$('regEmail').value=d.email||'';$('regRole').value=d.role||'';rst.textContent='You are already registered. You can update your details.';}}catch(e){}
-    });
   };
   $('regCancel').addEventListener('click',rClose);
   $('regBtn2').addEventListener('click',regOpen);
   $('regBtn3').addEventListener('click',regOpen);
   rform.addEventListener('submit',async ev=>{
     ev.preventDefault();
-    const name=$('regName').value.trim(),email=$('regEmail').value.trim(),role=$('regRole').value;
-    if(!name||!email||!role){rst.textContent='Please fill in name, email and role.';return;}
+    const first=$('regFirst').value.trim(),last=$('regLast').value.trim(),email=$('regEmail').value.trim();
+    const types=[...document.querySelectorAll('#regType input:checked')].map(b=>b.value);
+    if(!first||!last||!email){rst.textContent='Please fill in first name, last name and email.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){rst.textContent='Please enter a valid email address.';return;}
-    if(!db||!uid){rst.textContent='Registration is not available here.';return;}
-    rsend.disabled=true;rst.textContent='Saving…';
+    if(!types.length){rst.textContent='Please choose at least one option under "I am".';return;}
+    rsend.disabled=true;rst.textContent='Sending…';
+    const body={
+      fields:[{name:'firstname',value:first},{name:'lastname',value:last},{name:'email',value:email},{name:'type',value:types.join(';')}],
+      context:{pageUri:location.href,pageName:document.title},
+      legalConsentOptions:{consent:{consentToProcess:true,text:'By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested.',
+        communications:[{value:$('regComms').checked,subscriptionTypeId:319240105,text:'I agree to receive other communications from pmf-factory.com.'}]}}
+    };
     try{
-      await db.doc('registrations/'+uid).set({name:name.slice(0,100),email:email.slice(0,160),role:role.slice(0,60),at:Date.now()});
-      rst.textContent='Thank you for registering! We will be in touch about the review.';
-      setTimeout(rClose,2500);
-    }catch(e){rst.textContent='Sorry, that did not work. Please try again.';rsend.disabled=false;}
+      const r=await fetch(HS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      rst.textContent='Thank you for your support! We will send you the translation for review.';
+      rform.reset();
+      setTimeout(rClose,3000);
+    }catch(e){rst.textContent='Sorry, that did not work. Please try again in a moment.';rsend.disabled=false;}
   });
 
-  const SES={mon:'Mon 11 Jan',tue:'Tue 12 Jan',wed:'Wed 13 Jan',thu:'Thu 14 Jan',fri:'Fri 15 Jan'};
+  const SES_URL='https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/163fe315-f343-489e-9155-978f54a717be';
+  // HubSpot option values for the pmf_week field, keyed by day. Read live from the form when possible, so a later edit in HubSpot still matches.
+  const SES_VAL={'Mon 11 Jan':'Mon 11 Jan','Tue 12 Jan':"Tue 12 Jan - 12:15–13:15 - PMF from an investor's perspective",'Wed 13 Jan':'Wed 13 Jan - 12:15–13:15 - How to build a flywheel','Thu 14 Jan':'Thu 14 Jan - 12:15–13:15 - Fireside chat: The PMF journey of …','Fri 15 Jan':'Fri 15 Jan - 12:15–13:15 - How to pivot'};
+  let sesLoaded=false;
+  async function loadSesValues(){
+    if(sesLoaded)return;sesLoaded=true;
+    try{
+      const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+      const r=await fetch('https://forms-eu1.hsforms.com/embed/v3/form/144176746/163fe315-f343-489e-9155-978f54a717be/json',{signal:ctl.signal});clearTimeout(t);
+      if(!r.ok)return;
+      const j=await r.json();
+      const walk=o=>{if(!o||typeof o!=='object')return null;if(o.name==='pmf_week'&&Array.isArray(o.options))return o.options;for(const k in o){const f=walk(o[k]);if(f)return f;}return null;};
+      const opts=walk(j)||[];
+      for(const key of Object.keys(SES_VAL)){const o=opts.find(o=>String(o.value||'').startsWith(key)||String(o.label||'').startsWith(key));if(o&&typeof o.value==='string')SES_VAL[key]=o.value;}
+    }catch(e){}
+  }
   const sdlg=$('sesDlg'),sform=$('sesForm'),sst=$('sesSt'),ssend=$('sesSend');
-  const boxes=[...document.querySelectorAll('#sesPick input')];
   const sClose=()=>{if(sdlg.open)sdlg.close();else sdlg.removeAttribute('open');};
   $('sesBtn').addEventListener('click',()=>{
-    sst.textContent='';ssend.disabled=false;
+    sst.textContent='';ssend.disabled=false;loadSesValues();
     if(typeof sdlg.showModal==='function')sdlg.showModal();else sdlg.setAttribute('open','');
-    ready.then(async()=>{
-      if(!db||!uid){sst.textContent='Registration is not available here. Please open this page through its claude.ai link while signed in.';ssend.disabled=true;return;}
-      try{const s=await db.doc('sessions/'+uid).get();if(s.exists){const d=s.data();$('sesName').value=d.name||'';$('sesEmail').value=d.email||'';$('sesRole').value=d.role||'';const p=Array.isArray(d.sessions)?d.sessions:[];boxes.forEach(b=>b.checked=p.includes(b.value));sst.textContent='You are already registered. You can change your sessions.';}}catch(e){}
-    });
   });
   $('sesCancel').addEventListener('click',sClose);
   sform.addEventListener('submit',async ev=>{
     ev.preventDefault();
-    const name=$('sesName').value.trim(),email=$('sesEmail').value.trim(),role=$('sesRole').value;
-    const picks=boxes.filter(b=>b.checked).map(b=>b.value);
-    if(!name||!email||!role){sst.textContent='Please fill in name, email and role.';return;}
+    const first=$('sesFirst').value.trim(),last=$('sesLast').value.trim(),email=$('sesEmail').value.trim();
+    const picks=[...document.querySelectorAll('#sesPick input:checked')].map(b=>SES_VAL[b.value]||b.value);
+    const types=[...document.querySelectorAll('#sesType input:checked')].map(b=>b.value);
+    if(!first||!last||!email){sst.textContent='Please fill in first name, last name and email.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){sst.textContent='Please enter a valid email address.';return;}
     if(!picks.length){sst.textContent='Please choose at least one session.';return;}
-    if(!db||!uid){sst.textContent='Registration is not available here.';return;}
-    ssend.disabled=true;sst.textContent='Saving…';
+    ssend.disabled=true;sst.textContent='Sending…';
+    await loadSesValues();
+    const fields=[{name:'firstname',value:first},{name:'lastname',value:last},{name:'email',value:email},{name:'pmf_week',value:picks.join(';')}];
+    if(types.length)fields.push({name:'type',value:types.join(';')});
     try{
-      await db.doc('sessions/'+uid).set({name:name.slice(0,100),email:email.slice(0,160),role:role.slice(0,60),sessions:picks,at:Date.now()});
-      sst.textContent='Thank you! You are registered for '+picks.length+(picks.length===1?' session.':' sessions.');
-      setTimeout(sClose,2500);
-    }catch(e){sst.textContent='Sorry, that did not work. Please try again.';ssend.disabled=false;}
+      const r=await fetch(SES_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title}})});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      sst.textContent='Thank you for your registration! You are registered for '+picks.length+(picks.length===1?' session.':' sessions.');
+      sform.reset();
+      setTimeout(sClose,3000);
+    }catch(e){sst.textContent='Sorry, that did not work. Please try again in a moment.';ssend.disabled=false;}
   });
 
   async function start(){
@@ -550,51 +581,6 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       appr.replaceChildren(...(approved.length?approved.map(d=>row(d,[['Remove',async()=>{await db.doc('supporters/'+d.id).delete();try{await assets?.delete(d.assetId);}catch(e){}}]])):[empty('No approved logos yet.')]));
     }
     renderApproved();
-    let regs=[];
-    const regUl=$('regs');
-    db.collection('registrations').orderBy('at').onSnapshot(s=>{
-      regs=s.docs.map(d=>({id:d.id,...d.data()}));
-      regUl.replaceChildren(...(regs.length?regs.map(d=>{
-        const li=document.createElement('li');
-        const n=document.createElement('span');n.textContent=String(d.name||'');
-        const m=document.createElement('span');m.className='meta';
-        m.textContent=String(d.email||'')+' · '+String(d.role||'')+(d.at?' · '+new Date(d.at).toLocaleDateString():'');
-        const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='Delete';
-        b.addEventListener('click',async()=>{b.disabled=true;try{await db.doc('registrations/'+d.id).delete();}catch(e){b.disabled=false;}});
-        li.append(n,m,b);return li;
-      }):[empty('No registrations yet.')]));
-    },()=>{});
-    $('regCopy').addEventListener('click',async()=>{
-      const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-      const csv=['Name,Email,Role,Registered'].concat(regs.map(d=>[d.name,d.email,d.role,d.at?new Date(d.at).toLocaleDateString():''].map(q).join(','))).join('\n');
-      try{await navigator.clipboard.writeText(csv);$('regCopySt').textContent=regs.length+' registrations copied.';}
-      catch(e){$('regCopySt').textContent='Copying was blocked by the browser.';}
-    });
-    let ses=[];
-    const sesUl=$('sesList');
-    db.collection('sessions').orderBy('at').onSnapshot(s=>{
-      ses=s.docs.map(d=>({id:d.id,...d.data()}));
-      const cnt=Object.keys(SES).map(k=>SES[k]+': '+ses.filter(d=>Array.isArray(d.sessions)&&d.sessions.includes(k)).length);
-      $('sesCount').textContent=ses.length?cnt.join(' · '):'';
-      sesUl.replaceChildren(...(ses.length?ses.map(d=>{
-        const li=document.createElement('li');
-        const n=document.createElement('span');n.textContent=String(d.name||'');
-        const m=document.createElement('span');m.className='meta';
-        const p=(Array.isArray(d.sessions)?d.sessions:[]).map(k=>SES[k]||'').filter(Boolean).join(', ');
-        m.textContent=String(d.email||'')+' · '+String(d.role||'')+' · '+p;
-        const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='Delete';
-        b.addEventListener('click',async()=>{b.disabled=true;try{await db.doc('sessions/'+d.id).delete();}catch(e){b.disabled=false;}});
-        li.append(n,m,b);return li;
-      }):[empty('No session registrations yet.')]));
-    },()=>{});
-    $('sesCopy').addEventListener('click',async()=>{
-      const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-      const keys=Object.keys(SES);
-      const head=['Name','Email','Role'].concat(keys.map(k=>SES[k]),['Registered']).map(q).join(',');
-      const rows=ses.map(d=>[d.name,d.email,d.role].concat(keys.map(k=>Array.isArray(d.sessions)&&d.sessions.includes(k)?'yes':''),[d.at?new Date(d.at).toLocaleDateString():'']).map(q).join(','));
-      try{await navigator.clipboard.writeText([head].concat(rows).join('\n'));$('sesCount').textContent=ses.length+' registrations copied.';}
-      catch(e){$('sesCount').textContent='Copying was blocked by the browser.';}
-    });
     db.collection('submissions').onSnapshot(s=>{
       const list=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>okId(d.assetId));
       pend.replaceChildren(...(list.length?list.map(d=>row(d,[
