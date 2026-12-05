@@ -36,11 +36,27 @@ a{color:inherit}
 .nav .logo .pmf{font-size:26px}
 .nav .logo .col{font-size:25px;transform:translate(46%,22%)}
 .nav .logo{padding-right:64px}
-.nav ul{display:flex;align-items:center;gap:clamp(14px,3vw,36px);list-style:none;margin:0;padding:0}
+.navr,.nav ul{display:flex;align-items:center;gap:clamp(14px,3vw,36px)}
+.nav ul{list-style:none;margin:0;padding:0}
 .nav li{flex:none}
-@media(max-width:600px){.nav li:not(:first-child){display:none}}
+.navtog{display:none;align-items:center;gap:10px;font:500 15px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;cursor:pointer}
+.navtog:hover,.navtog:focus-visible{border-color:var(--ink);outline:none}
+.navtog i{position:relative;display:block;width:18px;height:1px;background:currentColor;transition:background .2s}
+.navtog i::before,.navtog i::after{content:"";position:absolute;left:0;width:18px;height:1px;background:currentColor;transition:transform .25s ease}
+.navtog i::before{top:-5px}.navtog i::after{top:5px}
+.nav.open .navtog i{background:transparent}
+.nav.open .navtog i::before{transform:translateY(5px) rotate(45deg)}
+.nav.open .navtog i::after{transform:translateY(-5px) rotate(-45deg)}
 .nav ul a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;display:inline-block;border-bottom:1px solid transparent}
 .nav ul a:hover,.nav ul a:focus-visible{border-color:var(--ink);outline:none}
+@media(max-width:600px){
+  .navr{gap:24px}
+  .navtog{display:inline-flex}
+  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:4px max(5vw,20px) 14px;background:#fff;border-bottom:1px solid var(--rule)}
+  .nav.open ul{display:flex}
+  .nav ul li+li{border-top:1px solid var(--rule)}
+  .nav ul a{display:block;padding:14px 0;font-size:17px}
+}
 .navreg{font:600 15px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:#5C4515;background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;cursor:pointer;display:inline-block}
 .navreg:hover,.navreg:focus-visible{border-color:currentColor;outline:none}
 .hero{--s:clamp(64px,min(21.5vw,24vh),260px);position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:max(24px,calc(50vh - .7*var(--s))) 24px 24px}
@@ -82,14 +98,17 @@ a{color:inherit}
 <nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="PMF Collective, back to top"><span class="pmf">PMF</span><span class="col">Collective</span></a>
-    <ul>
-      <li><button type="button" class="navreg" id="regBtn3">Register</button></li>
+    <div class="navr">
+    <button type="button" class="navreg" id="regBtn3">Register</button>
+    <button type="button" class="navtog" id="navTog" aria-expanded="false" aria-controls="navLinks"><i aria-hidden="true"></i>Menu</button>
+    <ul id="navLinks">
       <li><a href="#why">Why</a></li>
       <li><a href="#how">How</a></li>
       <li><a href="#what">What</a></li>
       <li><a href="#who">Who</a></li>
       <li><a href="#week">Week</a></li>
     </ul>
+    </div>
   </div>
 </nav>
 
@@ -362,7 +381,13 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 
   const nav=document.getElementById('nav');
   const hero=document.getElementById('top');
-  const io=new IntersectionObserver(e=>{nav.classList.toggle('on',!e[0].isIntersecting)},{threshold:.35});
+  const tog=document.getElementById('navTog');
+  const setMenu=o=>{nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o)};
+  tog.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  document.getElementById('navLinks').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);tog.focus()}});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)});
+  const io=new IntersectionObserver(e=>{const shown=!e[0].isIntersecting;nav.classList.toggle('on',shown);if(!shown)setMenu(false)},{threshold:.35});
   io.observe(hero);
 }
 </script>
