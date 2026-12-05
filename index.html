@@ -135,7 +135,11 @@ a{color:inherit}
 </header>
 
 <style>
-dialog.dlg{border:1px solid var(--ink);border-radius:0;padding:0;width:min(460px,calc(100vw - 32px));color:var(--ink);background:#fff}
+dialog.dlg{position:fixed;border:1px solid var(--ink);border-radius:0;padding:0;width:min(460px,calc(100vw - 32px));color:var(--ink);background:#fff}
+.dlg-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:#fff;border:0;color:var(--ink);cursor:pointer;border-radius:50%}
+.dlg-x:hover,.dlg-x:focus-visible{background:var(--soft);outline:none}
+.dlg-x:focus-visible{box-shadow:0 0 0 1px #bbb}
+.dlg h2{padding-right:40px}
 dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .dlg form{padding:32px;display:grid;gap:18px}
 .dlg h2{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;line-height:1}
@@ -164,6 +168,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .rv .empty{color:var(--mute);font-weight:400}
 </style>
 <dialog class="dlg" id="joinDlg" aria-labelledby="joinTitle">
+  <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <div class="dlgin">
     <h2 id="joinTitle">Join as supporter</h2>
     <p>Send us your organisation's logo. It appears on this page once the PMF Collective team has approved it. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
@@ -173,6 +178,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 </dialog>
 
 <dialog class="dlg" id="regDlg" aria-labelledby="regTitle">
+  <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <form id="regForm" method="dialog" novalidate>
     <h2 id="regTitle">Review the translation</h2>
     <p>Register and we will send you the draft translation of the Product-Market Fit milestones for review.</p>
@@ -200,6 +206,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 </dialog>
 
 <dialog class="dlg" id="sesDlg" aria-labelledby="sesTitle">
+  <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <form id="sesForm" method="dialog" novalidate>
     <h2 id="sesTitle">PMF Week</h2>
     <p>Register for the free online sessions, 11 to 15 January 2027, each 12:15–13:15 CET.</p>
@@ -574,6 +581,8 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       setTimeout(sClose,3000);
     }catch(e){sst.textContent='Sorry, that did not work. Please try again in a moment.';ssend.disabled=false;}
   });
+
+  document.querySelectorAll('.dlg-x').forEach(b=>b.addEventListener('click',()=>{const d=b.closest('dialog');if(d.open&&typeof d.close==='function')d.close();else d.removeAttribute('open');}));
 
   async function start(){
     const cl=window.claude;
