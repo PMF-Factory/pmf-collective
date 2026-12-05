@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PMF Collective</title>
 <meta name="description" content="PMF Collective: a shared, plain-language translation of Product-Market Fit for founders, investors and the startup ecosystem.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Pinyon+Script&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE  hushed, formal, elegant: an engraved invitation to a shared standard
    IDEA   a letterpress card: black ink on white stock, one monogram, generous air
@@ -70,7 +68,8 @@ a{color:inherit}
 .join{margin-top:clamp(20px,4vh,56px);display:flex;flex-direction:column;align-items:center;gap:28px;animation:rise 1.6s 1.3s cubic-bezier(.2,.7,.2,1) both}
 .cta{font:500 15px/1 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0 8px;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .25s}
 .cta:hover,.cta:focus-visible{text-decoration-color:currentColor;outline:none}
-.cta.inl{display:block;padding:0;margin-top:10px;text-align:left}
+.cta.inl{display:block;padding:0;margin-top:10px;text-align:left;color:#5C4515;font-weight:600}
+#joinBtn{color:#5C4515;font-weight:600}
 .cta .arr{display:inline-block;margin-right:.45em;text-decoration:none}
 .links{display:flex;flex-direction:column;align-items:center;gap:2px}
 .supporters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 40px;margin:0;padding:0;list-style:none;max-width:900px}
@@ -99,12 +98,12 @@ a{color:inherit}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="PMF Collective, back to top"><span class="pmf">PMF</span><span class="col">Collective</span></a>
     <div class="navr">
-    <button type="button" class="navreg" id="regBtn3">Register</button>
+    <button type="button" class="navreg" id="regBtn3">Review</button>
     <button type="button" class="navtog" id="navTog" aria-expanded="false" aria-controls="navLinks"><i aria-hidden="true"></i>Menu</button>
     <ul id="navLinks">
       <li><a href="#why">Why</a></li>
-      <li><a href="#how">How</a></li>
       <li><a href="#what">What</a></li>
+      <li><a href="#how">How</a></li>
       <li><a href="#who">Who</a></li>
       <li><a href="#week">Week</a></li>
       <li><a href="#resources">Resources</a></li>
@@ -114,7 +113,7 @@ a{color:inherit}
 </nav>
 
 <header class="hero" id="top">
-  <h1 class="logo" style="margin:0"><span class="pmf">PMF</span><span class="col">Collective</span><span class="tagl"><span>An initiative for a <u style="text-decoration-thickness:1px;text-underline-offset:.18em">shared language</u> about <b style="font-weight:700">Product-Market Fit</b></span></span></h1>
+  <h1 class="logo" style="margin:0"><span class="pmf">PMF</span><span class="col">Collective</span><span class="tagl"><span>A national initiative for a <u style="text-decoration-thickness:1px;text-underline-offset:.18em">shared language</u> about <b style="font-weight:700">Product-Market Fit</b></span></span></h1>
   <div class="below">
   <div class="support">
   <p id="sup">Backed by</p>
@@ -167,7 +166,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 <dialog class="dlg" id="joinDlg" aria-labelledby="joinTitle">
   <div class="dlgin">
     <h2 id="joinTitle">Join as supporter</h2>
-    <p>Send us your organisation's logo. It appears on this page once the PMF Collective team has approved it.</p>
+    <p>Send us your organisation's logo. It appears on this page once the PMF Collective team has approved it. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
     <div class="hsbox" id="hsLogo"><p class="st" id="joinSt" role="status">Loading the form…</p></div>
     <div class="row"><button type="button" class="btn2" id="joinCancel">Close</button></div>
   </div>
@@ -194,7 +193,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       <label class="chk"><input type="checkbox" name="type" value="Public Organization"> Public Organization</label>
     </fieldset>
     <label class="chk"><input type="checkbox" id="regComms"> I agree to receive other communications from pmf-factory.com.</label>
-    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. You can unsubscribe from these communications at any time.</p>
+    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. You can unsubscribe from these communications at any time. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
     <p class="st" id="regSt" role="status"></p>
     <div class="row"><button type="button" class="btn2" id="regCancel">Cancel</button><button type="submit" class="btn2 pri" id="regSend">Register</button></div>
   </form>
@@ -228,7 +227,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       <label class="chk"><input type="checkbox" value="Services Provider"> Services Provider</label>
       <label class="chk"><input type="checkbox" value="Public Organization"> Public Organization</label>
     </fieldset>
-    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested.</p>
+    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
     <p class="st" id="sesSt" role="status"></p>
     <div class="row"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
   </form>
@@ -260,10 +259,27 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     <div class="body">
       <p class="lead"><b style="font-weight:700">Product-Market Fit</b> (PMF) is widely regarded as one of the most important milestones for a startup. Yet the term is overused and often misunderstood.</p>
       <p>When founders and investors say “We have PMF,” they often mean different things. For some, the milestone is the first paying customer. For others, it is repeatable demand in a market where the company can grow profitably.</p>
-      <p>The difference matters as soon as someone has to make a decision. A founder may use “We have PMF” to celebrate a first sale. An investor may hear it as a reason to fund a larger sales team. Without a common understanding, the term offers little guidance at precisely the moment when founders, investors and advisors need it most. If that misunderstanding leads a startup to make the wrong decision, the consequences like premature scaling can be fatal for the company.</p>
+      <p>Without a common understanding, the term offers little guidance at precisely the moment when founders, investors and advisors need it most. If that misunderstanding leads a startup to make the wrong decision, the consequences like premature scaling can be fatal for the company.</p>
     </div>
   </div>
 </section>
+<style>
+.steps.alpha li::before{content:counter(s,lower-alpha) ")"}
+</style>
+<section class="sec" id="what">
+  <div class="wrap grid">
+    <h2 class="h">What</h2>
+    <div class="body">
+      <p class="lead">A shared translation of one of the most important startup terms.</p>
+      <ol class="steps alpha">
+        <li><div><b>Giving an important milestone a shared meaning.</b><span>A shared meaning would help founders, investors and startup supporters distinguish between initial demand, demonstrated customer value and readiness to scale. Each supports a different decision.</span></div></li>
+        <li><div><b>Giving founders clearer guidance on their next steps.</b><span>Knowing which milestone they have reached helps founders decide where to focus next.</span></div></li>
+        <li><div><b>Aligning plans and expectations.</b><span>Founders and investors agree on what has been proven and what the next step requires, before a hire or an investment.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <style>
 .steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 20px;padding:22px 0;border-top:1px solid var(--rule);counter-increment:s}
@@ -276,28 +292,11 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   <div class="wrap grid">
     <h2 class="h">How</h2>
     <div class="body">
-      <p class="lead">A shared translation, written with the ecosystem, not handed to it.</p>
+      <p class="lead">Written with the ecosystem.</p>
       <ol class="steps">
         <li><div><b>A first draft with domain experts</b><span>A selected group of recognized experts drafts plain-language translations of each term.</span></div></li>
         <li><div><b>An open discussion</b><span>Founders, investors and advisors shape the final wording and test it against real decisions, especially where experienced people read the same evidence differently.</span><button class="cta inl" id="regBtn2" type="button"><span class="arr" aria-hidden="true">»</span>Register for review of the translation</button></div></li>
         <li><div><b>Accessible for everyone</b><span>The translations are published openly in one place, free for anyone to read, use and reference.</span></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<style>
-.steps.alpha li::before{content:counter(s,lower-alpha) ")"}
-</style>
-<section class="sec" id="what">
-  <div class="wrap grid">
-    <h2 class="h">What</h2>
-    <div class="body">
-      <p class="lead">One shared language about <span style="white-space:nowrap">Product-Market Fit</span></p>
-      <ol class="steps alpha">
-        <li><div><b>Giving an important milestone a shared meaning.</b><span>A shared meaning would help founders, investors and startup supporters distinguish between initial demand, demonstrated customer value and readiness to scale. Each supports a different decision.</span></div></li>
-        <li><div><b>Giving founders clearer guidance on their next steps.</b><span>Knowing which milestone they have reached helps founders decide where to focus next.</span></div></li>
-        <li><div><b>Aligning plans and expectations.</b><span>Founders and investors agree on what has been proven and what the next step requires, before a hire or an investment.</span></div></li>
       </ol>
     </div>
   </div>
@@ -310,7 +309,9 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .ph{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin-bottom:16px;background:var(--soft);filter:grayscale(1)}
 .p h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
 .p .r{color:var(--mute);font-size:15px;margin:0 0 16px}
-.p a{font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;align-self:end;justify-self:start;border-bottom:1px solid var(--ink)}
+.p .lk{align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.p .lk a{min-height:36px}
+.p a{font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--ink)}
 .p a:hover,.p a:focus-visible{outline:none;opacity:.6}
 @media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.p:not(:nth-child(3n+1)){padding-left:0;border-left:0}.p:nth-child(2n){padding-left:24px;border-left:1px solid var(--rule)}}
 @media(max-width:520px){.people{grid-template-columns:minmax(0,1fr)}.p:nth-child(2n){padding-left:0;border-left:0}}
@@ -319,7 +320,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   <div class="wrap grid">
     <h2 class="h">Who</h2>
     <div class="body">
-      <p class="lead">Founders, operators and ecosystem builders who want the term to mean one thing.</p>
+      <p class="lead">Initiated by entrepreneurs who want the term to mean one thing.</p>
       <div class="people" id="people"></div>
     </div>
   </div>
@@ -335,7 +336,12 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .wk-cta{margin-top:28px}
 .h .bonus{display:block;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.2;margin:0 0 14px 4px;color:#5C4515}
 .wkmeta{margin:-8px 0 22px;font-size:16px;font-weight:600}
-.wk-cta .cta{padding-left:0}
+.wk-cta{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.wk-btn{font:600 17px/1 "Hanken Grotesk",system-ui,sans-serif;color:#fff;background:var(--ink);border:1px solid var(--ink);padding:0 30px;min-height:56px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
+.wk-btn .arr{font-size:20px;line-height:1}
+.wk-btn:hover,.wk-btn:focus-visible{background:#fff;color:var(--ink);outline:none}
+.wk-btn:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)}
+.wk-note{font-size:15px;color:var(--mute)}
 .dlg fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .dlg legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
 .dlgin{padding:32px;display:grid;gap:18px;max-height:calc(100dvh - 40px);overflow-y:auto}
@@ -357,6 +363,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .hsbox .submitted-message{font-size:16px;line-height:1.5}
 .dlg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dlg .fine{font-size:13px;line-height:1.45;color:var(--mute)}
+.dlg p a{color:inherit;text-underline-offset:2px}
 #regType,#sesType{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
 @media(max-width:480px){.dlg .two,#regType,#sesType{grid-template-columns:minmax(0,1fr)}}
 .dlg form{max-height:calc(100dvh - 40px);overflow-y:auto}
@@ -377,7 +384,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
         <li><div class="d">Thu 14 Jan<small>12:15–13:15</small></div><div><b>Fireside chat: The PMF journey of …</b><span class="who">with Saša Filipović</span></div></li>
         <li><div class="d">Fri 15 Jan<small>12:15–13:15</small></div><div><b>How to pivot</b><span class="who">with Stefan Zanetti</span></div></li>
       </ol>
-      <div class="wk-cta"><button class="cta" id="sesBtn" type="button"><span class="arr" aria-hidden="true">»</span>Register for sessions</button></div>
+      <div class="wk-cta"><button class="wk-btn" id="sesBtn" type="button">Register for the sessions <span class="arr" aria-hidden="true">→</span></button><span class="wk-note">Free · Online · Choose one or more</span></div>
     </div>
   </div>
 </section>
@@ -404,6 +411,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
         <li><div><b>Funky Flywheels</b><span class="by">Björn W. Schäfer</span><span class="ds">Go-to-market strategies for start-ups with self-accelerating growth.</span></div><a href="https://www.amazon.de/dp/3527511946" target="_blank" rel="noopener">Amazon <span aria-hidden="true">↗</span></a></li>
         <li><div><b>St.Gallen Startup Navigator</b><span class="by">Dietmar Grichnik, Manuel Heß, Torben Antretter, Britta Pukall, Diego Probst</span><span class="ds">The handbook for founding and building a startup, from HSG Entrepreneurship.</span></div><a href="https://www.amazon.com/Startup-Navigator/dp/3956012216" target="_blank" rel="noopener">Amazon <span aria-hidden="true">↗</span></a></li>
         <li><div><b>Product-Market Fit</b><span class="by">Michael Sauter</span><span class="ds">How to build a business that scales. Sections I and II are free to download.</span></div><a class="free" href="https://pmf-factory.com/index.html#download" target="_blank" rel="noopener">Free download <span aria-hidden="true">↗</span></a></li>
+        <li><div><b>Swiss Angel Investor Handbook</b><span class="by">SICTIC, edited by Thomas Dübendorfer</span><span class="ds">A practical guide to angel investing in Swiss seed and early-stage tech startups, with checklists and term sheet basics.</span></div><a class="free" href="https://www.sictic.ch/wp-content/uploads/Swiss_Angel_Investor_Handbook.pdf" target="_blank" rel="noopener">Free download <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
   </div>
@@ -415,23 +423,27 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .foot .logo .pmf{font-size:clamp(56px,9vw,96px)}
 .foot .logo .col{font-size:clamp(42px,6.4vw,68px);transform:translate(46%,30%)}
 .foot small{display:block;margin-top:72px;color:var(--mute);font-size:13px}
+.foot .legal{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:10px;font-size:13px}
+.foot .legal a{color:var(--mute);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.foot .legal a:hover,.foot .legal a:focus-visible{color:var(--ink);border-color:currentColor;outline:none}
 </style>
 <footer class="foot">
   <a class="logo" href="#top" aria-label="PMF Collective, back to top"><span class="pmf">PMF</span><span class="col">Collective</span></a>
-  <small>© 2026 PMF Collective · An initiative for a shared language about Product-Market Fit</small>
+  <small>© 2026 PMF Collective · A national initiative for a shared language about Product-Market Fit</small>
+  <nav class="legal" aria-label="Contact and legal"><a href="mailto:hello@pmf-collective.ch">hello@pmf-collective.ch</a><a href="privacy.html">Privacy policy</a><a href="privacy.html#legal-notice">Legal notice</a></nav>
 </footer>
 
 <script>
 {
   const P=[
-    ["Michael Sauter","Founder of PMF Factory","img/michael-sauter.jpg","https://www.linkedin.com/in/michael-sauter-81852332/"],
-    ["Boris Manhart","Founder of Growth Unltd.","img/boris-manhart.jpg","https://www.linkedin.com/in/borismanhart/"],
-    ["Björn Schäfer","Founder of Rowing8","img/bjoern-schaefer.jpg","https://www.linkedin.com/search/results/people/?keywords=Bj%C3%B6rn%20Sch%C3%A4fer%20Rowing8"],
-    ["Eric Aplyn","CEO at Allthings","img/eric-aplyn.jpg","https://www.linkedin.com/in/eric-aplyn/"],
-    ["Thomas Dübendorfer","President at SICTIC","img/thomas-duebendorfer.jpg","https://www.linkedin.com/in/duebendorfer/"],
-    ["Saša Filipović","Project Manager, HSG Entrepreneurship","img/sasa-filipovic.jpg","https://www.linkedin.com/in/sasafilipovic/"]
+    ["Michael Sauter","Founder of PMF Factory","img/michael-sauter.jpg","https://www.linkedin.com/in/michael-sauter-81852332/","https://pmf-factory.com/","pmf-factory.com"],
+    ["Boris Manhart","Founder of Growth Unltd.","img/boris-manhart.jpg","https://www.linkedin.com/in/borismanhart/","https://growthunltd.com/","growthunltd.com"],
+    ["Björn Schäfer","Founder of Rowing8","img/bjoern-schaefer.jpg","https://www.linkedin.com/search/results/people/?keywords=Bj%C3%B6rn%20Sch%C3%A4fer%20Rowing8","https://www.rowing8.com/","rowing8.com"],
+    ["Eric Aplyn","CEO at Allthings","img/eric-aplyn.jpg","https://www.linkedin.com/in/eric-aplyn/","https://www.allthings.me/","allthings.me"],
+    ["Thomas Dübendorfer","President at SICTIC","img/thomas-duebendorfer.jpg","https://www.linkedin.com/in/duebendorfer/","https://www.sictic.ch/","sictic.ch"],
+    ["Saša Filipović","Project Manager, HSG Entrepreneurship","img/sasa-filipovic.jpg","https://www.linkedin.com/in/sasafilipovic/","https://www.unisg.ch/en/university/engagement/hsg-entrepreneurship/","HSG Entrepreneurship"]
   ];
-  document.getElementById('people').innerHTML=P.map(p=>`<div class="p"><img class="ph" src="${p[2]}" alt="Portrait of ${p[0]}" width="96" height="96" loading="lazy"><h3>${p[0]}</h3><p class="r">${p[1]}</p><a href="${p[3]}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div>`).join('');
+  document.getElementById('people').innerHTML=P.map(p=>`<div class="p"><img class="ph" src="${p[2]}" alt="Portrait of ${p[0]}" width="96" height="96" loading="lazy"><h3>${p[0]}</h3><p class="r">${p[1]}</p><div class="lk"><a href="${p[3]}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="${p[4]}" target="_blank" rel="noopener">${p[5]} <span aria-hidden="true">↗</span></a></div></div>`).join('');
 
   const nav=document.getElementById('nav');
   const hero=document.getElementById('top');
