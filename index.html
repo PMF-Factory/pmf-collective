@@ -47,7 +47,8 @@ a{color:inherit}
 .nav.open .navtog i::after{transform:translateY(-5px) rotate(-45deg)}
 .nav ul a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;display:inline-block;border-bottom:1px solid transparent}
 .nav ul a:hover,.nav ul a:focus-visible{border-color:var(--ink);outline:none}
-@media(max-width:600px){
+.nav .nb{color:#5C4515;font-size:.8em;font-weight:600;margin-right:.35em}
+@media(max-width:760px){
   .navr{gap:24px}
   .navtog{display:inline-flex}
   .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:4px max(5vw,20px) 14px;background:#fff;border-bottom:1px solid var(--rule)}
@@ -111,8 +112,8 @@ a{color:inherit}
       <li><a href="#what">What</a></li>
       <li><a href="#how">How</a></li>
       <li><a href="#who">Who</a></li>
-      <li><a href="#week">Week</a></li>
-      <li><a href="#resources">Resources</a></li>
+      <li><a href="#week"><span class="nb">Bonus</span>Week</a></li>
+      <li><a href="#resources"><span class="nb">Bonus</span>Resources</a></li>
     </ul>
     </div>
   </div>
@@ -225,11 +226,12 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     <label for="sesEmail">Email<input type="email" id="sesEmail" maxlength="160" required autocomplete="email"></label>
     <fieldset id="sesPick">
       <legend>Sessions</legend>
-      <label class="chk"><input type="checkbox" value="Mon 11 Jan"> Mon 11 Jan · A structured method for achieving PMF</label>
+      <label class="chk"><input type="checkbox" value="Mon 11 Jan"> Mon 11 Jan · Three tools for achieving PMF</label>
       <label class="chk"><input type="checkbox" value="Tue 12 Jan"> Tue 12 Jan · PMF from an investor's perspective</label>
       <label class="chk"><input type="checkbox" value="Wed 13 Jan"> Wed 13 Jan · How to build a Product-Segment Fit flywheel</label>
       <label class="chk"><input type="checkbox" value="Thu 14 Jan"> Thu 14 Jan · Fireside chat: The PMF journey of …</label>
       <label class="chk"><input type="checkbox" value="Fri 15 Jan"> Fri 15 Jan · How to pivot</label>
+      <label class="chk"><input type="checkbox" value="Mon 25 Jan"> Mon 25 Jan · The PMF Flywheel</label>
     </fieldset>
     <fieldset id="sesType" class="grid2">
       <legend>I am (optional)</legend>
@@ -335,7 +337,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   <div class="wrap grid">
     <h2 class="h">Who</h2>
     <div class="body">
-      <p class="lead">Initiated by entrepreneurs who want the term to mean one thing.</p>
+      <p class="lead">Initiated by entrepreneurs and experts who want the term to mean one thing.</p>
       <div class="people" id="people"></div>
     </div>
   </div>
@@ -375,13 +377,14 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     <h2 class="h"><span class="bonus">Bonus</span>Week</h2>
     <div class="body">
       <p class="lead"><b style="font-weight:700">Bonus:</b> One week to raise awareness of the importance of <span style="white-space:nowrap">Product-Market Fit</span>, for founders, investors and ecosystem supporters.</p>
-      <p class="wkmeta">11–15 January 2027 · Online · 12:15–13:15 CET each day</p>
+      <p class="wkmeta">11–15 &amp; 25 January 2027 · Online · 12:15–13:15 CET each day</p>
       <ol class="sched">
-        <li><div class="d">Mon 11 Jan<small>12:15–13:15</small></div><div><b>A structured method for achieving PMF</b><span class="who">with Michael Sauter</span></div></li>
+        <li><div class="d">Mon 11 Jan<small>12:15–13:15</small></div><div><b>Three tools for achieving PMF</b><span class="who">with Michael Sauter</span></div></li>
         <li><div class="d">Tue 12 Jan<small>12:15–13:15</small></div><div><b>PMF from an investor's perspective</b><span class="who">with Thomas Dübendorfer</span></div></li>
         <li><div class="d">Wed 13 Jan<small>12:15–13:15</small></div><div><b>How to build a Product-Segment Fit flywheel</b><span class="who">with Björn W. Schäfer</span></div></li>
         <li><div class="d">Thu 14 Jan<small>12:15–13:15</small></div><div><b>Fireside chat: The PMF journey of …</b><span class="who">with Saša Filipović</span></div></li>
         <li><div class="d">Fri 15 Jan<small>12:15–13:15</small></div><div><b>How to pivot</b><span class="who">with Stefan Zanetti</span></div></li>
+        <li><div class="d">Mon 25 Jan<small>12:15–13:15</small></div><div><b>The PMF Flywheel</b><span class="who">with Boris Manhart</span></div></li>
       </ol>
       <div class="wk-cta"><button class="wk-btn" id="sesBtn" type="button">Register for the sessions <span class="arr" aria-hidden="true">→</span></button><span class="wk-note">Free · Online · Choose one or more</span></div>
     </div>
@@ -402,7 +405,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 </style>
 <section class="sec" id="resources">
   <div class="wrap grid">
-    <h2 class="h">Resources</h2>
+    <h2 class="h"><span class="bonus">Bonus</span>Resources</h2>
     <div class="body">
       <p class="lead">Further reading on finding and scaling <span style="white-space:nowrap">Product-Market Fit</span>.</p>
       <ul class="books">
@@ -519,7 +522,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 
   const SES_URL='https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/163fe315-f343-489e-9155-978f54a717be';
   // HubSpot option values for the pmf_week field, keyed by day. Read live from the form when possible, so a later edit in HubSpot still matches.
-  const SES_VAL={'Mon 11 Jan':'Mon 11 Jan','Tue 12 Jan':"Tue 12 Jan - 12:15–13:15 - PMF from an investor's perspective",'Wed 13 Jan':'Wed 13 Jan - 12:15–13:15 - How to build a flywheel','Thu 14 Jan':'Thu 14 Jan - 12:15–13:15 - Fireside chat: The PMF journey of …','Fri 15 Jan':'Fri 15 Jan - 12:15–13:15 - How to pivot'};
+  const SES_VAL={'Mon 11 Jan':'Mon 11 Jan','Tue 12 Jan':"Tue 12 Jan - 12:15–13:15 - PMF from an investor's perspective",'Wed 13 Jan':'Wed 13 Jan - 12:15–13:15 - How to build a flywheel','Thu 14 Jan':'Thu 14 Jan - 12:15–13:15 - Fireside chat: The PMF journey of …','Fri 15 Jan':'Fri 15 Jan - 12:15–13:15 - How to pivot','Mon 25 Jan':'Mon 25 Jan - 12:15–13:15 - The PMF Flywheel'};
   let sesLoaded=false;
   async function loadSesValues(){
     if(sesLoaded)return;sesLoaded=true;
