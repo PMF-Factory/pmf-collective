@@ -79,6 +79,8 @@ a{color:inherit}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .hero .logo .tagl{grid-area:2/1;justify-self:center;display:flex;justify-content:center;margin-right:calc(-1.01*var(--s));font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:300;font-size:max(10px,.1115em);letter-spacing:0;line-height:1.25;margin-top:2.3em;white-space:nowrap;width:0;overflow:visible;color:var(--ink);animation-delay:.8s}
 .hero .logo .tagl>span{flex:none}
+.hero .logo .tagl .tbr{display:none}
+@media(max-width:600px){.hero .logo .tagl{font-size:15px;line-height:1.45;margin-top:1.5em}.hero .logo .tagl>span{text-align:center}.hero .logo .tagl .tbr{display:inline}}
 .support{margin:clamp(28px,5vh,72px) 0 0;text-align:center;animation:rise 1.6s 1s cubic-bezier(.2,.7,.2,1) both}
 .support p{margin:0 0 22px;font-size:14px;color:var(--mute);letter-spacing:.01em}
 .partners{display:grid;grid-template-columns:repeat(4,auto);align-items:center;justify-content:center;justify-items:center;gap:clamp(16px,2vw,24px) clamp(36px,6vw,80px);margin:0;padding:0;list-style:none}
@@ -122,7 +124,7 @@ a{color:inherit}
 </nav>
 
 <header class="hero" id="top">
-  <h1 class="logo" style="margin:0"><span class="pmf">PMF</span><span class="col">Collective</span><span class="tagl"><span>A national initiative for a <u style="text-decoration-thickness:1px;text-underline-offset:.18em">shared language</u> about <b style="font-weight:700">Product-Market Fit</b></span></span></h1>
+  <h1 class="logo" style="margin:0"><span class="pmf">PMF</span><span class="col">Collective</span><span class="tagl"><span>A national initiative for a <u style="text-decoration-thickness:1px;text-underline-offset:.18em">shared language</u><br class="tbr"> about <b style="font-weight:700">Product-Market Fit</b></span></span></h1>
   <div class="below">
   <div class="support">
   <p id="sup">Backed by</p>
