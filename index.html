@@ -11,7 +11,7 @@
    IDEA   a letterpress card: black ink on white stock, one monogram, generous air
    PICTURE the PMF Collective wordmark alone on the first screen; a lettered list in What
    COLOUR pure white stock, black ink, grey #6b6b6b for quiet text; hairline rules
-   TYPE   Archivo Black (PMF, straight and bold) + Pinyon Script (Collective, lettering) + Hanken Grotesk text
+   TYPE   Archivo Black (PMF, straight and bold) + Instrument Serif Italic (Collective) + Hanken Grotesk text
    LAYOUT screen one: logo centred only; then sections with script heading left, content right; stack under 760px */
 :root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#6b6b6b;--rule:#e4e4e4;--soft:#f6f6f6}
 *{box-sizing:border-box;min-width:0}
@@ -21,7 +21,7 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
 .logo{display:inline-grid;line-height:1;color:var(--ink);text-decoration:none}
 .logo .pmf{font-family:"Archivo Black","Arial Black",Impact,sans-serif;letter-spacing:-.035em;grid-area:1/1}
-.logo .col{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;grid-area:1/1;justify-self:end;align-self:end;white-space:nowrap;color:#5c4515}
+.logo .col{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;grid-area:1/1;justify-self:end;align-self:end;white-space:nowrap;color:#5c4515}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -32,7 +32,7 @@ a{color:inherit}
 .nav.on{transform:none}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
 .nav .logo .pmf{font-size:26px}
-.nav .logo .col{font-size:25px;transform:translate(46%,22%)}
+.nav .logo .col{font-size:21px;transform:translate(62%,38%)}
 .nav .logo{padding-right:64px}
 .navr,.nav ul{display:flex;align-items:center;gap:clamp(14px,3vw,36px)}
 .nav ul{list-style:none;margin:0;padding:0}
@@ -99,7 +99,7 @@ a{color:inherit}
 .partners .pv{height:clamp(15px,1.7vw,20px)}
 .hero .logo{padding-right:1.01em}
 .hero .logo .pmf{font-size:1em}
-.hero .logo .col{font-size:.68em;transform:translate(46%,30%)}
+.hero .logo .col{font-size:.585em;transform:translate(46%,30%)}
 .hero .logo span{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 .hero .logo .col{animation-delay:.45s}
 @keyframes rise{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
@@ -157,7 +157,7 @@ dialog.dlg{position:fixed;border:1px solid var(--ink);border-radius:0;padding:0;
 .dlg h2{padding-right:40px}
 dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .dlg form{padding:32px;display:grid;gap:18px}
-.dlg h2{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;line-height:1}
+.dlg h2{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:38px;line-height:1}
 .dlg p{margin:0;font-size:15px;color:#3a3a3a}
 .dlg label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .dlg select{font:16px "Hanken Grotesk",system-ui,sans-serif;padding:0 12px;border:1px solid #bbb;min-height:46px;background:#fff;color:var(--ink)}
@@ -224,7 +224,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <form id="sesForm" method="dialog" novalidate>
     <h2 id="sesTitle">PMF Week</h2>
-    <p>Register for the free online sessions, 11 to 15 January 2027, each 12:15–13:15 CET.</p>
+    <p>Register for the free online sessions, 11 to 15 and 25 January 2027, each 12:15–13:15 CET.</p>
     <div class="two">
       <label for="sesFirst">First name<input type="text" id="sesFirst" maxlength="100" required autocomplete="given-name"></label>
       <label for="sesLast">Last name<input type="text" id="sesLast" maxlength="100" required autocomplete="family-name"></label>
@@ -236,7 +236,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       <label class="chk"><input type="checkbox" value="Tue 12 Jan"> Tue 12 Jan · PMF from an investor's perspective</label>
       <label class="chk"><input type="checkbox" value="Wed 13 Jan"> Wed 13 Jan · How to build a Product-Segment Fit flywheel</label>
       <label class="chk"><input type="checkbox" value="Thu 14 Jan"> Thu 14 Jan · Fireside chat: The PMF journey of …</label>
-      <label class="chk"><input type="checkbox" value="Fri 15 Jan"> Fri 15 Jan · How to pivot</label>
+      <label class="chk"><input type="checkbox" value="Fri 15 Jan"> Fri 15 Jan · How to pivot: What to do if nothing seems to work anymore?</label>
       <label class="chk"><input type="checkbox" value="Mon 25 Jan"> Mon 25 Jan · The PMF Flywheel</label>
     </fieldset>
     <fieldset id="sesType" class="grid2">
@@ -270,7 +270,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 <style>
 .sec{border-top:1px solid var(--rule);padding:clamp(72px,10vw,140px) 0}
 .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}
-.h{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:clamp(64px,9vw,120px);line-height:.9;margin:0;position:sticky;top:100px}
+.h{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(54px,7.6vw,102px);line-height:.9;margin:0;position:sticky;top:100px}
 .lead{font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:400;margin:0 0 28px;text-wrap:balance;max-width:24em}
 .body p{max-width:62ch;margin:0 0 18px;color:#2a2a2a}
 .k{font-family:"Archivo Black","Arial Black",sans-serif;letter-spacing:-.01em}
@@ -357,7 +357,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .sched b{display:block;font-weight:600;font-size:19px;line-height:1.3}
 .sched .who{color:#3a3a3a;font-size:16px}
 .wk-cta{margin-top:28px}
-.h .bonus{display:block;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.2;margin:0 0 14px 4px;color:#5C4515}
+.h .bonus{display:block;font-style:normal;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.2;margin:0 0 14px 4px;color:#5C4515}
 .wkmeta{margin:-8px 0 22px;font-size:16px;font-weight:600}
 .wk-cta{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
 .wk-btn{font:600 17px/1 "Hanken Grotesk",system-ui,sans-serif;color:#fff;background:var(--ink);border:1px solid var(--ink);padding:0 30px;min-height:56px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
@@ -389,7 +389,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
         <li><div class="d">Tue 12 Jan<small>12:15–13:15</small></div><div><b>PMF from an investor's perspective</b><span class="who">with Thomas Dübendorfer</span></div></li>
         <li><div class="d">Wed 13 Jan<small>12:15–13:15</small></div><div><b>How to build a Product-Segment Fit flywheel</b><span class="who">with Björn W. Schäfer</span></div></li>
         <li><div class="d">Thu 14 Jan<small>12:15–13:15</small></div><div><b>Fireside chat: The PMF journey of …</b><span class="who">with Saša Filipović</span></div></li>
-        <li><div class="d">Fri 15 Jan<small>12:15–13:15</small></div><div><b>How to pivot</b><span class="who">with Stefan Zanetti</span></div></li>
+        <li><div class="d">Fri 15 Jan<small>12:15–13:15</small></div><div><b>How to pivot: What to do if nothing seems to work anymore?</b><span class="who">with Stefan Zanetti</span></div></li>
         <li><div class="d">Mon 25 Jan<small>12:15–13:15</small></div><div><b>The PMF Flywheel</b><span class="who">with Boris Manhart</span></div></li>
       </ol>
       <div class="wk-cta"><button class="wk-btn" id="sesBtn" type="button">Register for the sessions <span class="arr" aria-hidden="true">→</span></button><span class="wk-note">Free · Online · Choose one or more</span></div>
@@ -429,7 +429,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .foot{border-top:1px solid var(--rule);padding:clamp(64px,9vw,120px) 0 40px;text-align:center}
 .foot .logo{padding-right:clamp(30px,6vw,70px)}
 .foot .logo .pmf{font-size:clamp(56px,9vw,96px)}
-.foot .logo .col{font-size:clamp(42px,6.4vw,68px);transform:translate(46%,30%)}
+.foot .logo .col{font-size:clamp(36px,5.5vw,59px);transform:translate(46%,30%)}
 .foot small{display:block;margin-top:72px;color:var(--mute);font-size:13px}
 .foot .legal{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:10px;font-size:13px}
 .foot .legal a{color:var(--mute);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
