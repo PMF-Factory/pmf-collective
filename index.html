@@ -257,6 +257,16 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     <p class="st" id="sesSt" role="status"></p>
     <div class="row sfoot"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
   </form>
+  <div class="sdone" id="sesDone" hidden>
+    <div class="shd">
+      <span class="kick">You’re registered</span>
+      <h2 id="sesDoneTitle" tabindex="-1">Thank you!</h2>
+      <p>Add your sessions to your calendar now.</p>
+    </div>
+    <ul class="dl" id="sesDoneList"></ul>
+    <p class="dnote" id="sesDoneNote" role="status"></p>
+    <div class="row sfoot"><button type="button" class="btn2 pri" id="sesDoneClose">Close</button></div>
+  </div>
 </dialog>
 <style>
 #sesDlg{width:min(600px,calc(100vw - 24px))}
@@ -292,6 +302,22 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .pill:has(input:checked) span{background:var(--ink);border-color:var(--ink);color:#fff}
 #sesDlg .sfoot{position:sticky;bottom:0;margin:0 -36px;padding:16px 36px 20px;background:#fff;border-top:1px solid var(--rule)}
 @media(max-width:480px){#sesDlg form{padding:28px 20px 0}#sesDlg .sfoot{margin:0 -20px;padding:14px 20px 18px}.ses{grid-template-columns:52px minmax(0,1fr) 22px;gap:12px!important;padding:10px 12px}.ses .stt small span{display:block}.ses .stt small i{display:none}#sesDlg h2{font-size:38px}}
+#sesDlg .sdone{padding:36px 36px 0;display:grid;gap:20px;min-height:0;overflow-y:auto}
+#sesDlg .sdone[hidden],#sesDlg form[hidden]{display:none}
+#sesDoneTitle:focus{outline:none}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--rule)}
+.dl .sd{display:grid;align-content:start;justify-items:center;border-right:1px solid var(--rule);font-size:13px;color:var(--mute);line-height:1.2}
+.dl .sd b{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.dl .stt b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.dl .stt small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.dl .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px}
+.dl .acts a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;color:var(--ink);text-underline-offset:3px;text-decoration-color:#bbb}
+.dl .acts a:hover{text-decoration-color:currentColor}
+.dl .acts a.ics{padding:0 16px;background:var(--ink);border:1px solid var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.dl .acts a.ics:hover{background:#fff;color:var(--ink)}
+.dl .acts a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:480px){#sesDlg .sdone{padding:28px 20px 0}.dl li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 10px}}
 </style>
 
 <section class="review" id="review" hidden aria-labelledby="revTitle">
@@ -398,9 +424,8 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .sched .tl:hover,.sched .tl:focus-visible{opacity:.6;outline:none}
 .sched .who{display:block}
 .sched .cal{margin-top:8px;font-size:14px;line-height:1.9;color:var(--mute)}.sched .cal span{display:block;line-height:1.4}.sched .cal i{font-style:normal;margin:0 2px}.sched .cal a{color:var(--ink);text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:2px 0}.sched .cal a:hover,.sched .cal a:focus-visible{text-decoration-color:currentColor}.sched .cal a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wk-cta{margin-top:28px}
+.wk-cta{margin:0 0 36px}
 .h .bonus{display:block;font-style:normal;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.2;margin:0 0 14px 4px;color:#5C4515}
-.wkmeta{margin:-8px 0 22px;font-size:16px;font-weight:600}
 .wk-cta{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
 .wk-btn{font:600 17px/1 "Hanken Grotesk",system-ui,sans-serif;color:#fff;background:var(--ink);border:1px solid var(--ink);padding:0 30px;min-height:56px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
 .wk-btn .arr{font-size:20px;line-height:1}
@@ -425,6 +450,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     <h2 class="h"><span class="bonus">Bonus</span>Week</h2>
     <div class="body">
       <p class="lead"><b style="font-weight:700">Bonus:</b> 6 free input sessions to accelerate your business in 2027.</p>
+      <div class="wk-cta"><button class="wk-btn" id="sesBtn" type="button">Register for the sessions <span class="arr" aria-hidden="true">→</span></button><span class="wk-note">Free · Online · Choose one or more</span></div>
       <ol class="sched">
         <li><div class="d">Mon 11 Jan<small>12:15–13:00</small></div><div><b>From Push to Pull – Three Tools for Strengthening Your PMF</b><span class="who">with Michael Sauter</span><a class="tl" href="https://teams.microsoft.com/meet/383663136069340?p=gmPFahqacURAzNXJ7f" target="_blank" rel="noopener">Join on Teams <span aria-hidden="true">↗</span></a><div class="cal" role="group" aria-label="Add to calendar: Mon 11 Jan"><span>Add to calendar:</span> <a href="https://144176746.fs1.hubspotusercontent-eu1.net/hubfs/144176746/pmf-week-mon-11-jan.ics">Outlook / Apple (.ics)</a> <i aria-hidden="true">·</i> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PMF%20Week%3A%20From%20Push%20to%20Pull%20%E2%80%93%20Three%20Tools%20for%20Strengthening%20Your%20PMF&amp;dates=20270111T111500Z%2F20270111T120000Z&amp;details=From%20Push%20to%20Pull%20%E2%80%93%20Three%20Tools%20for%20Strengthening%20Your%20PMF%0Awith%20Michael%20Sauter%0A%0AJoin%20on%20Microsoft%20Teams%3A%0Ahttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F383663136069340%3Fp%3DgmPFahqacURAzNXJ7f%0A%0APMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F383663136069340%3Fp%3DgmPFahqacURAzNXJ7f" target="_blank" rel="noopener">Google</a> <i aria-hidden="true">·</i> <a href="https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=PMF%20Week%3A%20From%20Push%20to%20Pull%20%E2%80%93%20Three%20Tools%20for%20Strengthening%20Your%20PMF&amp;startdt=2027-01-11T11%3A15%3A00Z&amp;enddt=2027-01-11T12%3A00%3A00Z&amp;body=From%20Push%20to%20Pull%20%E2%80%93%20Three%20Tools%20for%20Strengthening%20Your%20PMF%3Cbr%3Ewith%20Michael%20Sauter%3Cbr%3E%3Cbr%3EJoin%20on%20Microsoft%20Teams%3A%3Cbr%3Ehttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F383663136069340%3Fp%3DgmPFahqacURAzNXJ7f%3Cbr%3E%3Cbr%3EPMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F383663136069340%3Fp%3DgmPFahqacURAzNXJ7f" target="_blank" rel="noopener">Outlook on the web</a></div></div></li>
         <li><div class="d">Tue 12 Jan<small>12:15–13:00</small></div><div><b>PMF from an Investor’s Perspective – What They Expect from You</b><span class="who">with Thomas Dübendorfer</span><a class="tl" href="https://teams.microsoft.com/meet/364933543876810?p=SgyzeX3jcC35oA3vwM" target="_blank" rel="noopener">Join on Teams <span aria-hidden="true">↗</span></a><div class="cal" role="group" aria-label="Add to calendar: Tue 12 Jan"><span>Add to calendar:</span> <a href="https://144176746.fs1.hubspotusercontent-eu1.net/hubfs/144176746/pmf-week-tue-12-jan.ics">Outlook / Apple (.ics)</a> <i aria-hidden="true">·</i> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PMF%20Week%3A%20PMF%20from%20an%20Investor%E2%80%99s%20Perspective%20%E2%80%93%20What%20They%20Expect%20from%20You&amp;dates=20270112T111500Z%2F20270112T120000Z&amp;details=PMF%20from%20an%20Investor%E2%80%99s%20Perspective%20%E2%80%93%20What%20They%20Expect%20from%20You%0Awith%20Thomas%20D%C3%BCbendorfer%0A%0AJoin%20on%20Microsoft%20Teams%3A%0Ahttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F364933543876810%3Fp%3DSgyzeX3jcC35oA3vwM%0A%0APMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F364933543876810%3Fp%3DSgyzeX3jcC35oA3vwM" target="_blank" rel="noopener">Google</a> <i aria-hidden="true">·</i> <a href="https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=PMF%20Week%3A%20PMF%20from%20an%20Investor%E2%80%99s%20Perspective%20%E2%80%93%20What%20They%20Expect%20from%20You&amp;startdt=2027-01-12T11%3A15%3A00Z&amp;enddt=2027-01-12T12%3A00%3A00Z&amp;body=PMF%20from%20an%20Investor%E2%80%99s%20Perspective%20%E2%80%93%20What%20They%20Expect%20from%20You%3Cbr%3Ewith%20Thomas%20D%C3%BCbendorfer%3Cbr%3E%3Cbr%3EJoin%20on%20Microsoft%20Teams%3A%3Cbr%3Ehttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F364933543876810%3Fp%3DSgyzeX3jcC35oA3vwM%3Cbr%3E%3Cbr%3EPMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F364933543876810%3Fp%3DSgyzeX3jcC35oA3vwM" target="_blank" rel="noopener">Outlook on the web</a></div></div></li>
@@ -433,7 +459,6 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
         <li><div class="d">Fri 15 Jan<small>12:15–13:00</small></div><div><b>What to Do When Nothing Seems to Work Anymore</b><span class="who">with Stefan Zanetti</span><a class="tl" href="https://teams.microsoft.com/meet/3757915343408618?p=dOjCGgKUldghERbZwe" target="_blank" rel="noopener">Join on Teams <span aria-hidden="true">↗</span></a><div class="cal" role="group" aria-label="Add to calendar: Fri 15 Jan"><span>Add to calendar:</span> <a href="https://144176746.fs1.hubspotusercontent-eu1.net/hubfs/144176746/pmf-week-fri-15-jan.ics">Outlook / Apple (.ics)</a> <i aria-hidden="true">·</i> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PMF%20Week%3A%20What%20to%20Do%20When%20Nothing%20Seems%20to%20Work%20Anymore&amp;dates=20270115T111500Z%2F20270115T120000Z&amp;details=What%20to%20Do%20When%20Nothing%20Seems%20to%20Work%20Anymore%0Awith%20Stefan%20Zanetti%0A%0AJoin%20on%20Microsoft%20Teams%3A%0Ahttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F3757915343408618%3Fp%3DdOjCGgKUldghERbZwe%0A%0APMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F3757915343408618%3Fp%3DdOjCGgKUldghERbZwe" target="_blank" rel="noopener">Google</a> <i aria-hidden="true">·</i> <a href="https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=PMF%20Week%3A%20What%20to%20Do%20When%20Nothing%20Seems%20to%20Work%20Anymore&amp;startdt=2027-01-15T11%3A15%3A00Z&amp;enddt=2027-01-15T12%3A00%3A00Z&amp;body=What%20to%20Do%20When%20Nothing%20Seems%20to%20Work%20Anymore%3Cbr%3Ewith%20Stefan%20Zanetti%3Cbr%3E%3Cbr%3EJoin%20on%20Microsoft%20Teams%3A%3Cbr%3Ehttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F3757915343408618%3Fp%3DdOjCGgKUldghERbZwe%3Cbr%3E%3Cbr%3EPMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F3757915343408618%3Fp%3DdOjCGgKUldghERbZwe" target="_blank" rel="noopener">Outlook on the web</a></div></div></li>
         <li><div class="d">Mon 25 Jan<small>12:15–13:00</small></div><div><b>The PMF Flywheel – How to Find Real PMF in an AI-Built World</b><span class="who">with Boris Manhart</span><a class="tl" href="https://teams.microsoft.com/meet/375008261644594?p=p8ReDGjXBVy9YqDTPJ" target="_blank" rel="noopener">Join on Teams <span aria-hidden="true">↗</span></a><div class="cal" role="group" aria-label="Add to calendar: Mon 25 Jan"><span>Add to calendar:</span> <a href="https://144176746.fs1.hubspotusercontent-eu1.net/hubfs/144176746/pmf-week-mon-25-jan.ics">Outlook / Apple (.ics)</a> <i aria-hidden="true">·</i> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PMF%20Week%3A%20The%20PMF%20Flywheel%20%E2%80%93%20How%20to%20Find%20Real%20PMF%20in%20an%20AI-Built%20World&amp;dates=20270125T111500Z%2F20270125T120000Z&amp;details=The%20PMF%20Flywheel%20%E2%80%93%20How%20to%20Find%20Real%20PMF%20in%20an%20AI-Built%20World%0Awith%20Boris%20Manhart%0A%0AJoin%20on%20Microsoft%20Teams%3A%0Ahttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F375008261644594%3Fp%3Dp8ReDGjXBVy9YqDTPJ%0A%0APMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F375008261644594%3Fp%3Dp8ReDGjXBVy9YqDTPJ" target="_blank" rel="noopener">Google</a> <i aria-hidden="true">·</i> <a href="https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=PMF%20Week%3A%20The%20PMF%20Flywheel%20%E2%80%93%20How%20to%20Find%20Real%20PMF%20in%20an%20AI-Built%20World&amp;startdt=2027-01-25T11%3A15%3A00Z&amp;enddt=2027-01-25T12%3A00%3A00Z&amp;body=The%20PMF%20Flywheel%20%E2%80%93%20How%20to%20Find%20Real%20PMF%20in%20an%20AI-Built%20World%3Cbr%3Ewith%20Boris%20Manhart%3Cbr%3E%3Cbr%3EJoin%20on%20Microsoft%20Teams%3A%3Cbr%3Ehttps%3A%2F%2Fteams.microsoft.com%2Fmeet%2F375008261644594%3Fp%3Dp8ReDGjXBVy9YqDTPJ%3Cbr%3E%3Cbr%3EPMF%20Week%20by%20PMF%20Collective%20%C2%B7%20Free%20online%20session%20%C2%B7%2012%3A15%E2%80%9313%3A00%20CET&amp;location=https%3A%2F%2Fteams.microsoft.com%2Fmeet%2F375008261644594%3Fp%3Dp8ReDGjXBVy9YqDTPJ" target="_blank" rel="noopener">Outlook on the web</a></div></div></li>
       </ol>
-      <div class="wk-cta"><button class="wk-btn" id="sesBtn" type="button">Register for the sessions <span class="arr" aria-hidden="true">→</span></button><span class="wk-note">Free · Online · Choose one or more</span></div>
     </div>
   </div>
 </section>
@@ -580,7 +605,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       const key=Object.keys(SES_FORMS).find(k=>p.startsWith(k));if(!key)throw new Error('No form for '+p);
       const r=await fetch('https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/'+SES_FORMS[key],{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true});
       if(!r.ok)throw new Error('HTTP '+r.status);
-    })).then(rs=>rs.forEach((x,i)=>{if(x.status==='rejected')console.warn('Session confirmation failed:',picks[i],x.reason);}));
+    })).then(rs=>{rs.forEach((x,i)=>{if(x.status==='rejected')console.warn('Session confirmation failed:',picks[i],x.reason);});return rs.every(x=>x.status==='fulfilled');});
   }
   let sesLoaded=false;
   async function loadSesValues(){
@@ -597,7 +622,32 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   }
   const sdlg=$('sesDlg'),sform=$('sesForm'),sst=$('sesSt'),ssend=$('sesSend');
   const sClose=()=>{if(sdlg.open)sdlg.close();else sdlg.removeAttribute('open');};
+  // Thank-you view: the sessions just booked, with the links taken from the schedule on the page.
+  const sdone=$('sesDone');
+  const showSesDone=days=>{
+    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+    const rows=[...document.querySelectorAll('.sched li')];
+    $('sesDoneList').replaceChildren(...days.map(day=>{
+      const src=rows.find(r=>r.querySelector('.d').firstChild.textContent.trim()===day);
+      const li=el('li'),sd=el('span','sd'),tx=el('div','stt'),acts=el('div','acts');
+      const [wd,...rest]=day.split(' ');sd.append(el('b','',wd),rest.join(' '));
+      li.append(sd,tx);if(!src)return li;
+      const title=src.querySelector('b').textContent;
+      tx.append(el('b','',title),el('small','','12:15–13:00 CET · '+src.querySelector('.who').textContent),acts);
+      const cal=src.querySelectorAll('.cal a');
+      [[cal[0],'Download .ics','ics'],[cal[1],'Google'],[cal[2],'Outlook on the web'],[src.querySelector('.tl'),'Join on Teams']].forEach(([a,label,cls])=>{
+        const n=el('a',cls,label);n.href=a.href;n.setAttribute('aria-label',label+': '+day+', '+title);
+        if(cls)n.setAttribute('download','');else{n.target='_blank';n.rel='noopener';}
+        acts.append(n);
+      });
+      return li;
+    }));
+    $('sesDoneNote').textContent='';
+    sform.hidden=true;sdone.hidden=false;sdone.scrollTop=0;sdlg.setAttribute('aria-labelledby','sesDoneTitle');$('sesDoneTitle').focus();
+  };
+  $('sesDoneClose').addEventListener('click',sClose);
   $('sesBtn').addEventListener('click',()=>{
+    sform.hidden=false;sdone.hidden=true;sdlg.setAttribute('aria-labelledby','sesTitle');
     sst.textContent='';ssend.disabled=false;loadSesValues();
     if(typeof sdlg.showModal==='function')sdlg.showModal();else sdlg.setAttribute('open','');
   });
@@ -608,7 +658,8 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   sform.addEventListener('submit',async ev=>{
     ev.preventDefault();
     const first=$('sesFirst').value.trim(),last=$('sesLast').value.trim(),email=$('sesEmail').value.trim();
-    const picks=[...document.querySelectorAll('#sesPick input:checked')].map(b=>SES_VAL[b.value]||b.value);
+    const days=[...document.querySelectorAll('#sesPick input:checked')].map(b=>b.value);
+    const picks=days.map(d=>SES_VAL[d]||d);
     const types=[...document.querySelectorAll('#sesType input:checked')].map(b=>b.value);
     if(!first||!last||!email){sst.textContent='Please fill in first name, last name and email.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){sst.textContent='Please enter a valid email address.';return;}
@@ -620,10 +671,10 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     try{
       const r=await fetch(SES_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title}})});
       if(!r.ok)throw new Error('HTTP '+r.status);
-      sendSesConfirmations(picks,first,last,email).catch(()=>{});
-      sst.textContent='Thank you for your registration! You are registered for '+picks.length+(picks.length===1?' session.':' sessions.');
+      const sent=sendSesConfirmations(picks,first,last,email);
+      showSesDone(days);
       sform.reset();
-      setTimeout(sClose,3000);
+      sent.catch(()=>false).then(ok=>{$('sesDoneNote').textContent=ok?'We’ve also sent you a confirmation email for each session.':'You’re registered, but a confirmation email may not reach you. Please save your sessions here.';});
     }catch(e){sst.textContent='Sorry, that did not work. Please try again in a moment.';ssend.disabled=false;}
   });
 
