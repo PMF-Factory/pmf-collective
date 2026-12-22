@@ -223,10 +223,9 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 <dialog class="dlg" id="wkPop" role="dialog" aria-modal="true" aria-labelledby="wkPopTitle" aria-describedby="wkPopText">
   <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <div class="wkp">
-    <span class="kick">Bonus · Free online sessions</span>
+    <span class="kick">Free lunch online sessions</span>
     <h2 id="wkPopTitle">PMF Week</h2>
     <p id="wkPopText">6 free input sessions to accelerate your business in 2027.</p>
-    <p class="when"><b>11–15 &amp; 25 January 2027</b>12:15–13:00 CET · Microsoft Teams</p>
     <ol class="wkl" id="wkPopList" tabindex="0" aria-label="All sessions"></ol>
     <button class="wk-btn" id="wkPopBtn" type="button" autofocus>Register for the sessions <span class="arr" aria-hidden="true">→</span></button>
   </div>
@@ -235,9 +234,8 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <form id="sesForm" method="dialog" novalidate>
     <div class="shd">
-      <span class="kick">Bonus · Free online sessions</span>
+      <span class="kick">Free lunch online sessions</span>
       <h2 id="sesTitle">PMF Week</h2>
-      <p class="smeta">11–15 &amp; 25 January 2027 · 12:15–13:00 CET · Microsoft Teams</p>
     </div>
     <div class="two">
       <label for="sesFirst">First name<input type="text" id="sesFirst" maxlength="100" required autocomplete="given-name"></label>
@@ -286,7 +284,6 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 #sesDlg .shd{display:grid;gap:6px;padding-right:40px}
 #sesDlg .kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C4515}
 #sesDlg h2{font-size:46px}
-#sesDlg .smeta{font-size:14px;color:var(--mute)}
 #sesDlg legend{display:flex;align-items:baseline;gap:10px;width:100%;margin-bottom:10px}
 #sesDlg .cnt{margin-left:auto;font-weight:500;color:#5C4515;font-size:13px}
 #sesDlg .opt{font-weight:400;color:var(--mute);font-size:13px}
@@ -455,8 +452,6 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .wkp .kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C4515;padding-right:32px}
 #wkPop h2{font-size:48px}
 #wkPop p{font-size:17px;line-height:1.4}
-#wkPop .when{font-size:15px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px}
-#wkPop .when b{margin-right:10px;font-weight:600;font-size:17px;color:var(--ink)}
 .wkp .wk-btn{justify-content:center;margin-top:4px}
 .wkp .wk-btn:focus-visible:not(:hover){background:var(--ink);color:#fff}
 .wkp .wkl{flex:0 1 auto;min-height:90px;overflow-y:auto;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
@@ -467,7 +462,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .wkl .sd b{display:block;font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:15px;color:var(--ink)}
 .wkl .stt b{display:block;font-weight:600;font-size:15px}
 .wkl .stt small{display:block;font-size:13px;color:var(--mute)}
-@media(max-width:480px){.wkp{padding:28px 20px 20px}#wkPop .when b{display:block}.wkl li{grid-template-columns:52px minmax(0,1fr);gap:12px}.wkp .wk-btn{padding:0 16px}}
+@media(max-width:480px){.wkp{padding:28px 20px 20px}.wkl li{grid-template-columns:52px minmax(0,1fr);gap:12px}.wkp .wk-btn{padding:0 16px}}
 .dlg fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .dlg legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
 .dlgin{padding:32px;display:grid;gap:18px;max-height:calc(100dvh - 40px);overflow-y:auto}
@@ -724,7 +719,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   $('wkPopList').replaceChildren(...[...document.querySelectorAll('.sched li')].map(r=>{
     const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
     const li=el('li'),sd=el('div','sd'),tx=el('div','stt'),[wd,...rest]=r.querySelector('.d').firstChild.textContent.trim().split(' ');
-    sd.append(el('b','',wd),rest.join(' '));tx.append(el('b','',r.querySelector('b').textContent),el('small','',r.querySelector('.who').textContent));
+    sd.append(el('b','',wd),rest.join(' '));tx.append(el('b','',r.querySelector('b').textContent),el('small','',r.querySelector('.d small').textContent+' CET · '+r.querySelector('.who').textContent));
     li.append(sd,tx);return li;
   }));
   const wkSeen=()=>{try{return sessionStorage.getItem(WK_KEY)==='1';}catch(e){return false;}};
