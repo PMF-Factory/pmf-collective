@@ -713,8 +713,8 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     }catch(e){sst.textContent='Sorry, that did not work. Please try again in a moment.';ssend.disabled=false;}
   });
 
-  // Bonus Week pop-up: 2 seconds after opening the site, once per browser session.
-  const wkPop=$('wkPop'),WK_KEY='wkPopSeen';
+  // Bonus Week pop-up: 2 seconds after every page load.
+  const wkPop=$('wkPop');
   // Session list, taken from the schedule on the page so both always match.
   $('wkPopList').replaceChildren(...[...document.querySelectorAll('.sched li')].map(r=>{
     const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
@@ -722,10 +722,8 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     sd.append(el('b','',wd),rest.join(' '));tx.append(el('b','',r.querySelector('b').textContent),el('small','',r.querySelector('.d small').textContent+' CET · '+r.querySelector('.who').textContent));
     li.append(sd,tx);return li;
   }));
-  const wkSeen=()=>{try{return sessionStorage.getItem(WK_KEY)==='1';}catch(e){return false;}};
-  if(typeof wkPop.showModal==='function'&&!wkSeen())setTimeout(()=>{
+  if(typeof wkPop.showModal==='function')setTimeout(()=>{
     if(document.querySelector('dialog[open]'))return;
-    try{sessionStorage.setItem(WK_KEY,'1');}catch(e){}
     wkPop.showModal();
   },2000);
   wkPop.addEventListener('click',ev=>{if(ev.target===wkPop)wkPop.close();});
