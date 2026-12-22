@@ -223,38 +223,74 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 <dialog class="dlg" id="sesDlg" aria-labelledby="sesTitle">
   <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <form id="sesForm" method="dialog" novalidate>
-    <h2 id="sesTitle">PMF Week</h2>
-    <p>Register for the free online sessions, 11 to 15 and 25 January 2027, each 12:15–13:15 CET.</p>
+    <div class="shd">
+      <span class="kick">Bonus · Free online sessions</span>
+      <h2 id="sesTitle">PMF Week</h2>
+      <p class="smeta">11–15 &amp; 25 January 2027 · 12:15–13:15 CET · Microsoft Teams</p>
+    </div>
     <div class="two">
       <label for="sesFirst">First name<input type="text" id="sesFirst" maxlength="100" required autocomplete="given-name"></label>
       <label for="sesLast">Last name<input type="text" id="sesLast" maxlength="100" required autocomplete="family-name"></label>
     </div>
     <label for="sesEmail">Email<input type="email" id="sesEmail" maxlength="160" required autocomplete="email"></label>
     <fieldset id="sesPick">
-      <legend>Sessions</legend>
-      <label class="chk"><input type="checkbox" value="Mon 11 Jan"> Mon 11 Jan · From Push to Pull – Three Tools for Strengthening Your PMF</label>
-      <label class="chk"><input type="checkbox" value="Tue 12 Jan"> Tue 12 Jan · PMF from an Investor’s Perspective – What They Expect from You</label>
-      <label class="chk"><input type="checkbox" value="Wed 13 Jan"> Wed 13 Jan · How to Build a Product-Segment Fit Flywheel</label>
-      <label class="chk"><input type="checkbox" value="Thu 14 Jan"> Thu 14 Jan · Fireside Chat: The PMF Journey of …</label>
-      <label class="chk"><input type="checkbox" value="Fri 15 Jan"> Fri 15 Jan · What to Do When Nothing Seems to Work Anymore</label>
-      <label class="chk"><input type="checkbox" value="Mon 25 Jan"> Mon 25 Jan · The PMF Flywheel – How to Find Real PMF in an AI-Built World</label>
+      <legend>Choose your sessions <span class="cnt" id="sesCnt"></span></legend>
+      <label class="ses"><input type="checkbox" value="Mon 11 Jan"><span class="sd"><b>Mon</b>11 Jan</span><span class="stt"><b>From Push to Pull – Three Tools for Strengthening Your PMF</b><small>with Michael Sauter</small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Tue 12 Jan"><span class="sd"><b>Tue</b>12 Jan</span><span class="stt"><b>PMF from an Investor’s Perspective – What They Expect from You</b><small>with Thomas Dübendorfer</small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Wed 13 Jan"><span class="sd"><b>Wed</b>13 Jan</span><span class="stt"><b>How to Build a Product-Segment Fit Flywheel</b><small>with Björn W. Schäfer</small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Thu 14 Jan"><span class="sd"><b>Thu</b>14 Jan</span><span class="stt"><b>Fireside Chat: The PMF Journey of …</b><small>with Saša Filipović</small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Fri 15 Jan"><span class="sd"><b>Fri</b>15 Jan</span><span class="stt"><b>What to Do When Nothing Seems to Work Anymore</b><small>with Stefan Zanetti</small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Mon 25 Jan"><span class="sd"><b>Mon</b>25 Jan</span><span class="stt"><b>The PMF Flywheel – How to Find Real PMF in an AI-Built World</b><small>with Boris Manhart</small></span><span class="tk" aria-hidden="true"></span></label>
     </fieldset>
-    <fieldset id="sesType" class="grid2">
-      <legend>I am (optional)</legend>
-      <label class="chk"><input type="checkbox" value="Early Stage Startup"> Early Stage Startup</label>
-      <label class="chk"><input type="checkbox" value="Later Stage Startup"> Later Stage Startup</label>
-      <label class="chk"><input type="checkbox" value="Scale Up"> Scale Up</label>
-      <label class="chk"><input type="checkbox" value="Serial Entrepreneur"> Serial Entrepreneur</label>
-      <label class="chk"><input type="checkbox" value="Investor"> Investor</label>
-      <label class="chk"><input type="checkbox" value="Board Member"> Board Member</label>
-      <label class="chk"><input type="checkbox" value="Services Provider"> Services Provider</label>
-      <label class="chk"><input type="checkbox" value="Public Organization"> Public Organization</label>
+    <fieldset id="sesType">
+      <legend>I am <span class="opt">optional</span></legend>
+      <label class="pill"><input type="checkbox" value="Early Stage Startup"><span>Early Stage Startup</span></label>
+      <label class="pill"><input type="checkbox" value="Later Stage Startup"><span>Later Stage Startup</span></label>
+      <label class="pill"><input type="checkbox" value="Scale Up"><span>Scale Up</span></label>
+      <label class="pill"><input type="checkbox" value="Serial Entrepreneur"><span>Serial Entrepreneur</span></label>
+      <label class="pill"><input type="checkbox" value="Investor"><span>Investor</span></label>
+      <label class="pill"><input type="checkbox" value="Board Member"><span>Board Member</span></label>
+      <label class="pill"><input type="checkbox" value="Services Provider"><span>Services Provider</span></label>
+      <label class="pill"><input type="checkbox" value="Public Organization"><span>Public Organization</span></label>
     </fieldset>
-    <p class="fine">By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
+    <p class="fine">You’ll get a confirmation email with the Teams link and calendar invites for each session you pick. By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
     <p class="st" id="sesSt" role="status"></p>
-    <div class="row"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
+    <div class="row sfoot"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
   </form>
 </dialog>
+<style>
+#sesDlg{width:min(600px,calc(100vw - 24px))}
+#sesDlg form{padding:36px 36px 0;gap:20px}
+#sesDlg .shd{display:grid;gap:6px;padding-right:40px}
+#sesDlg .kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C4515}
+#sesDlg h2{font-size:46px}
+#sesDlg .smeta{font-size:14px;color:var(--mute)}
+#sesDlg legend{display:flex;align-items:baseline;gap:10px;width:100%;margin-bottom:10px}
+#sesDlg .cnt{margin-left:auto;font-weight:500;color:#5C4515;font-size:13px}
+#sesDlg .opt{font-weight:400;color:var(--mute);font-size:13px}
+#sesPick{display:grid;gap:8px}
+.ses{position:relative;display:grid!important;grid-template-columns:64px minmax(0,1fr) 22px;align-items:center;gap:16px!important;padding:12px 14px;border:1px solid var(--rule);background:#fff;cursor:pointer;font-weight:400!important;transition:border-color .2s,background .2s}
+.ses:hover{border-color:#9a9a9a}
+.ses input,.pill input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ses .sd{display:grid;justify-items:center;padding:6px 0;border-right:1px solid var(--rule);font-size:13px;color:var(--mute);line-height:1.2}
+.ses .sd b{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.ses .stt{display:grid;gap:2px}
+.ses .stt b{font-weight:600;font-size:15px;line-height:1.3}
+.ses .stt small{font-size:13px;color:var(--mute)}
+.ses .tk{width:22px;height:22px;border:1px solid #9a9a9a;border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ses .tk::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);opacity:0}
+.ses:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.ses:has(input:checked) .tk{background:var(--ink);border-color:var(--ink)}
+.ses:has(input:checked) .tk::after{opacity:1}
+.ses:has(input:focus-visible),.pill:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+#sesType{display:flex!important;flex-wrap:wrap;gap:8px!important}
+.pill{position:relative;display:inline-flex!important;cursor:pointer;font-weight:400!important}
+.pill span{display:inline-block;padding:8px 14px;border:1px solid #c8c8c8;border-radius:999px;font-size:14px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.pill:hover span{border-color:var(--ink)}
+.pill:has(input:checked) span{background:var(--ink);border-color:var(--ink);color:#fff}
+#sesDlg .sfoot{position:sticky;bottom:0;margin:0 -36px;padding:16px 36px 20px;background:#fff;border-top:1px solid var(--rule)}
+@media(max-width:480px){#sesDlg form{padding:28px 20px 0}#sesDlg .sfoot{margin:0 -20px;padding:14px 20px 18px}.ses{grid-template-columns:52px minmax(0,1fr) 22px;gap:12px!important;padding:10px 12px}#sesDlg h2{font-size:38px}}
+</style>
 
 <section class="review" id="review" hidden aria-labelledby="revTitle">
   <div class="wrap">
@@ -552,6 +588,9 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     if(typeof sdlg.showModal==='function')sdlg.showModal();else sdlg.setAttribute('open','');
   });
   $('sesCancel').addEventListener('click',sClose);
+  const sCnt=()=>{const n=document.querySelectorAll('#sesPick input:checked').length;$('sesCnt').textContent=n?n+(n===1?' session selected':' sessions selected'):'';};
+  $('sesPick').addEventListener('change',sCnt);
+  sform.addEventListener('reset',()=>setTimeout(sCnt,0));
   sform.addEventListener('submit',async ev=>{
     ev.preventDefault();
     const first=$('sesFirst').value.trim(),last=$('sesLast').value.trim(),email=$('sesEmail').value.trim();
