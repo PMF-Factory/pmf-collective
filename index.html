@@ -669,7 +669,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       const title=src.querySelector('b').textContent;
       tx.append(el('b','',title),el('small','','12:15–13:00 CET · '+src.querySelector('.who').textContent),acts);
       const cal=src.querySelectorAll('.cal a');
-      [[cal[0],'Download .ics','ics'],[cal[1],'Google'],[cal[2],'Outlook on the web'],[src.querySelector('.tl'),'Join on Teams']].forEach(([a,label,cls])=>{
+      [[cal[0],'Download .ics','ics'],[cal[1],'Google'],[cal[2],'Outlook on the web']].forEach(([a,label,cls])=>{
         const n=el('a',cls,label);n.href=a.href;n.setAttribute('aria-label',label+': '+day+', '+title);
         if(cls)n.setAttribute('download','');else{n.target='_blank';n.rel='noopener';}
         acts.append(n);
