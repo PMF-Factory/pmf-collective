@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PMF Collective//PMF Week//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pmf-week-mon-25-jan-2027@pmf-collective.ch
+DTSTAMP:20261221T000000Z
+DTSTART:20270125T111500Z
+DTEND:20270125T121500Z
+SUMMARY:PMF Week: The PMF Flywheel – How to Find Real PMF in an AI-Built 
+ World
+DESCRIPTION:The PMF Flywheel – How to Find Real PMF in an AI-Built World\
+ nwith Boris Manhart\n\nJoin on Microsoft Teams:\nhttps://teams.microsoft.c
+ om/meet/375008261644594?p=p8ReDGjXBVy9YqDTPJ\n\nPMF Week by PMF Collective
+  · Free online session · 12:15–13:15 CET
+LOCATION:Microsoft Teams: https://teams.microsoft.com/meet/375008261644594?
+ p=p8ReDGjXBVy9YqDTPJ
+URL:https://teams.microsoft.com/meet/375008261644594?p=p8ReDGjXBVy9YqDTPJ
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PMF Week starts in 15 minutes
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

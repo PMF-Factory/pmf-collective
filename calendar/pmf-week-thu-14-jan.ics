@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PMF Collective//PMF Week//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pmf-week-thu-14-jan-2027@pmf-collective.ch
+DTSTAMP:20261221T000000Z
+DTSTART:20270114T111500Z
+DTEND:20270114T121500Z
+SUMMARY:PMF Week: Fireside Chat: The PMF Journey of …
+DESCRIPTION:Fireside Chat: The PMF Journey of …\nwith Saša Filipović\n\
+ nJoin on Microsoft Teams:\nhttps://teams.microsoft.com/meet/38085842277591
+ 7?p=HeiG1PNb0ewpAosx4i\n\nPMF Week by PMF Collective · Free online sessio
+ n · 12:15–13:15 CET
+LOCATION:Microsoft Teams: https://teams.microsoft.com/meet/380858422775917?
+ p=HeiG1PNb0ewpAosx4i
+URL:https://teams.microsoft.com/meet/380858422775917?p=HeiG1PNb0ewpAosx4i
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PMF Week starts in 15 minutes
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

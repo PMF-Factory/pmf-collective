@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PMF Collective//PMF Week//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pmf-week-mon-11-jan-2027@pmf-collective.ch
+DTSTAMP:20261221T000000Z
+DTSTART:20270111T111500Z
+DTEND:20270111T121500Z
+SUMMARY:PMF Week: From Push to Pull – Three Tools for Strengthening Your 
+ PMF
+DESCRIPTION:From Push to Pull – Three Tools for Strengthening Your PMF\nw
+ ith Michael Sauter\n\nJoin on Microsoft Teams:\nhttps://teams.microsoft.co
+ m/meet/383663136069340?p=gmPFahqacURAzNXJ7f\n\nPMF Week by PMF Collective 
+ · Free online session · 12:15–13:15 CET
+LOCATION:Microsoft Teams: https://teams.microsoft.com/meet/383663136069340?
+ p=gmPFahqacURAzNXJ7f
+URL:https://teams.microsoft.com/meet/383663136069340?p=gmPFahqacURAzNXJ7f
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PMF Week starts in 15 minutes
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
