@@ -235,12 +235,12 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     <label for="sesEmail">Email<input type="email" id="sesEmail" maxlength="160" required autocomplete="email"></label>
     <fieldset id="sesPick">
       <legend>Choose your sessions <span class="cnt" id="sesCnt"></span></legend>
-      <label class="ses"><input type="checkbox" value="Mon 11 Jan"><span class="sd"><b>Mon</b>11 Jan</span><span class="stt"><b>From Push to Pull – Three Tools for Strengthening Your PMF</b><small>with Michael Sauter</small></span><span class="tk" aria-hidden="true"></span></label>
-      <label class="ses"><input type="checkbox" value="Tue 12 Jan"><span class="sd"><b>Tue</b>12 Jan</span><span class="stt"><b>PMF from an Investor’s Perspective – What They Expect from You</b><small>with Thomas Dübendorfer</small></span><span class="tk" aria-hidden="true"></span></label>
-      <label class="ses"><input type="checkbox" value="Wed 13 Jan"><span class="sd"><b>Wed</b>13 Jan</span><span class="stt"><b>How to Build a Product-Segment Fit Flywheel</b><small>with Björn W. Schäfer</small></span><span class="tk" aria-hidden="true"></span></label>
-      <label class="ses"><input type="checkbox" value="Thu 14 Jan"><span class="sd"><b>Thu</b>14 Jan</span><span class="stt"><b>Fireside Chat: The PMF Journey of …</b><small>with Saša Filipović</small></span><span class="tk" aria-hidden="true"></span></label>
-      <label class="ses"><input type="checkbox" value="Fri 15 Jan"><span class="sd"><b>Fri</b>15 Jan</span><span class="stt"><b>What to Do When Nothing Seems to Work Anymore</b><small>with Stefan Zanetti</small></span><span class="tk" aria-hidden="true"></span></label>
-      <label class="ses"><input type="checkbox" value="Mon 25 Jan"><span class="sd"><b>Mon</b>25 Jan</span><span class="stt"><b>The PMF Flywheel – How to Find Real PMF in an AI-Built World</b><small>with Boris Manhart</small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Mon 11 Jan"><span class="sd"><b>Mon</b>11 Jan</span><span class="stt"><b>From Push to Pull – Three Tools for Strengthening Your PMF</b><small><span>12:15–13:00 CET</span><i> · </i><span>with Michael Sauter</span></small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Tue 12 Jan"><span class="sd"><b>Tue</b>12 Jan</span><span class="stt"><b>PMF from an Investor’s Perspective – What They Expect from You</b><small><span>12:15–13:00 CET</span><i> · </i><span>with Thomas Dübendorfer</span></small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Wed 13 Jan"><span class="sd"><b>Wed</b>13 Jan</span><span class="stt"><b>How to Build a Product-Segment Fit Flywheel</b><small><span>12:15–13:00 CET</span><i> · </i><span>with Björn W. Schäfer</span></small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Thu 14 Jan"><span class="sd"><b>Thu</b>14 Jan</span><span class="stt"><b>Fireside Chat: The PMF Journey of …</b><small><span>12:15–13:00 CET</span><i> · </i><span>with Saša Filipović</span></small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Fri 15 Jan"><span class="sd"><b>Fri</b>15 Jan</span><span class="stt"><b>What to Do When Nothing Seems to Work Anymore</b><small><span>12:15–13:00 CET</span><i> · </i><span>with Stefan Zanetti</span></small></span><span class="tk" aria-hidden="true"></span></label>
+      <label class="ses"><input type="checkbox" value="Mon 25 Jan"><span class="sd"><b>Mon</b>25 Jan</span><span class="stt"><b>The PMF Flywheel – How to Find Real PMF in an AI-Built World</b><small><span>12:15–13:00 CET</span><i> · </i><span>with Boris Manhart</span></small></span><span class="tk" aria-hidden="true"></span></label>
     </fieldset>
     <fieldset id="sesType">
       <legend>I am <span class="opt">optional</span></legend>
@@ -278,6 +278,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .ses .stt{display:grid;gap:2px}
 .ses .stt b{font-weight:600;font-size:15px;line-height:1.3}
 .ses .stt small{font-size:13px;color:var(--mute)}
+.ses .stt small span{display:inline-block}.ses .stt small i{font-style:normal}
 .ses .tk{width:22px;height:22px;border:1px solid #9a9a9a;border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s}
 .ses .tk::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);opacity:0}
 .ses:has(input:checked){border-color:var(--ink);background:var(--soft)}
@@ -290,7 +291,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .pill:hover span{border-color:var(--ink)}
 .pill:has(input:checked) span{background:var(--ink);border-color:var(--ink);color:#fff}
 #sesDlg .sfoot{position:sticky;bottom:0;margin:0 -36px;padding:16px 36px 20px;background:#fff;border-top:1px solid var(--rule)}
-@media(max-width:480px){#sesDlg form{padding:28px 20px 0}#sesDlg .sfoot{margin:0 -20px;padding:14px 20px 18px}.ses{grid-template-columns:52px minmax(0,1fr) 22px;gap:12px!important;padding:10px 12px}#sesDlg h2{font-size:38px}}
+@media(max-width:480px){#sesDlg form{padding:28px 20px 0}#sesDlg .sfoot{margin:0 -20px;padding:14px 20px 18px}.ses{grid-template-columns:52px minmax(0,1fr) 22px;gap:12px!important;padding:10px 12px}.ses .stt small span{display:block}.ses .stt small i{display:none}#sesDlg h2{font-size:38px}}
 </style>
 
 <section class="review" id="review" hidden aria-labelledby="revTitle">
