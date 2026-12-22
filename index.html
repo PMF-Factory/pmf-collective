@@ -220,6 +220,16 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   </form>
 </dialog>
 
+<dialog class="dlg" id="wkPop" role="dialog" aria-modal="true" aria-labelledby="wkPopTitle" aria-describedby="wkPopText">
+  <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  <div class="wkp">
+    <span class="kick">Bonus · Free online sessions</span>
+    <h2 id="wkPopTitle">PMF Week</h2>
+    <p id="wkPopText">6 free input sessions to accelerate your business in 2027.</p>
+    <p class="when"><b>11–15 &amp; 25 January 2027</b>12:15–13:00 CET · Microsoft Teams</p>
+    <button class="wk-btn" id="wkPopBtn" type="button" autofocus>Register for the sessions <span class="arr" aria-hidden="true">→</span></button>
+  </div>
+</dialog>
 <dialog class="dlg" id="sesDlg" aria-labelledby="sesTitle">
   <button type="button" class="dlg-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <form id="sesForm" method="dialog" novalidate>
@@ -432,6 +442,17 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
 .wk-btn:hover,.wk-btn:focus-visible{background:#fff;color:var(--ink);outline:none}
 .wk-btn:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)}
 .wk-note{font-size:15px;color:var(--mute)}
+#wkPop{width:min(520px,calc(100vw - 32px))}
+#wkPop::backdrop{background:rgba(10,10,10,.55)}
+.wkp{padding:44px 40px 40px;display:grid;gap:18px;max-height:calc(100dvh - 40px);overflow-y:auto}
+.wkp .kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C4515;padding-right:32px}
+#wkPop h2{font-size:clamp(48px,14vw,64px)}
+#wkPop p{font-size:18px;line-height:1.45}
+#wkPop .when{font-size:15px;color:var(--mute);border-top:1px solid var(--rule);padding-top:16px}
+#wkPop .when b{display:block;font-weight:600;font-size:17px;color:var(--ink)}
+.wkp .wk-btn{justify-content:center;margin-top:4px}
+.wkp .wk-btn:focus-visible:not(:hover){background:var(--ink);color:#fff}
+@media(max-width:480px){.wkp{padding:36px 22px 24px}.wkp .wk-btn{padding:0 16px}}
 .dlg fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .dlg legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
 .dlgin{padding:32px;display:grid;gap:18px;max-height:calc(100dvh - 40px);overflow-y:auto}
@@ -677,6 +698,17 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       sent.catch(()=>false).then(ok=>{$('sesDoneNote').textContent=ok?'We’ve also sent you a confirmation email for each session.':'You’re registered, but a confirmation email may not reach you. Please save your sessions here.';});
     }catch(e){sst.textContent='Sorry, that did not work. Please try again in a moment.';ssend.disabled=false;}
   });
+
+  // Bonus Week pop-up: 2 seconds after opening the site, once per browser session.
+  const wkPop=$('wkPop'),WK_KEY='wkPopSeen';
+  const wkSeen=()=>{try{return sessionStorage.getItem(WK_KEY)==='1';}catch(e){return false;}};
+  if(typeof wkPop.showModal==='function'&&!wkSeen())setTimeout(()=>{
+    if(document.querySelector('dialog[open]'))return;
+    try{sessionStorage.setItem(WK_KEY,'1');}catch(e){}
+    wkPop.showModal();
+  },2000);
+  wkPop.addEventListener('click',ev=>{if(ev.target===wkPop)wkPop.close();});
+  $('wkPopBtn').addEventListener('click',()=>{wkPop.close();$('sesBtn').click();});
 
   document.querySelectorAll('.dlg-x').forEach(b=>b.addEventListener('click',()=>{const d=b.closest('dialog');if(d.open&&typeof d.close==='function')d.close();else d.removeAttribute('open');}));
 
