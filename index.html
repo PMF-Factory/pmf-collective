@@ -253,14 +253,15 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
       <label class="pill"><input type="checkbox" value="Services Provider"><span>Services Provider</span></label>
       <label class="pill"><input type="checkbox" value="Public Organization"><span>Public Organization</span></label>
     </fieldset>
-    <p class="fine">You’ll get a confirmation email with the Teams link and calendar invites for each session you pick. By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
+    <p class="fine">You’ll get a separate confirmation email for each session you pick, with its Teams link and calendar invite. By clicking Register, you consent to allow pmf-factory.com to store and process the personal information submitted above to provide you the content requested. See our <a href="privacy.html" target="_blank">privacy policy</a>.</p>
     <p class="st" id="sesSt" role="status"></p>
     <div class="row sfoot"><button type="button" class="btn2" id="sesCancel">Cancel</button><button type="submit" class="btn2 pri" id="sesSend">Register</button></div>
   </form>
 </dialog>
 <style>
 #sesDlg{width:min(600px,calc(100vw - 24px))}
-#sesDlg form{padding:36px 36px 0;gap:20px}
+#sesDlg[open]{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 32px)}
+#sesDlg form{padding:36px 36px 0;gap:20px;min-height:0;max-height:none}
 #sesDlg .shd{display:grid;gap:6px;padding-right:40px}
 #sesDlg .kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C4515}
 #sesDlg h2{font-size:46px}
@@ -568,6 +569,18 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
   const SES_URL='https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/163fe315-f343-489e-9155-978f54a717be';
   // HubSpot option values for the pmf_week field, keyed by day. Read live from the form when possible, so a later edit in HubSpot still matches.
   const SES_VAL={'Mon 11 Jan':'Mon 11 Jan','Tue 12 Jan':"Tue 12 Jan - 12:15–13:15 - PMF from an investor's perspective",'Wed 13 Jan':'Wed 13 Jan - 12:15–13:15 - How to build a flywheel','Thu 14 Jan':'Thu 14 Jan - 12:15–13:15 - Fireside chat: The PMF journey of …','Fri 15 Jan':'Fri 15 Jan - 12:15–13:15 - How to pivot','Mon 25 Jan':'Mon 25 Jan - 12:15–13:15 - The PMF Flywheel'};
+  // One HubSpot form per session. Each one triggers the confirmation email for that session.
+  const SES_FORMS={'Mon 11 Jan':'94a5d175-4ac4-4ea2-a33d-abb5631315c9','Tue 12 Jan':'14681480-62d1-4873-9001-40cddb2487d4','Wed 13 Jan':'0eedf42c-eef6-4b40-8710-fac7a8459966','Thu 14 Jan':'5a59dfdf-5df5-4b7a-9c23-18acd35dca9d','Fri 15 Jan':'910c1f4b-6595-493d-b49f-75fb8867b8a3','Mon 25 Jan':'597863e7-010e-4ca9-9945-bc865c98840e'};
+  async function sendSesConfirmations(picks,first,last,email){
+    const context={pageUri:location.href,pageName:document.title};
+    try{const hutk=(document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/)||[])[1];if(hutk)context.hutk=hutk;}catch(e){}
+    const body=JSON.stringify({fields:[{name:'email',value:email},{name:'firstname',value:first},{name:'lastname',value:last}],context});
+    return Promise.allSettled(picks.map(async p=>{
+      const key=Object.keys(SES_FORMS).find(k=>p.startsWith(k));if(!key)throw new Error('No form for '+p);
+      const r=await fetch('https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/'+SES_FORMS[key],{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+    })).then(rs=>rs.forEach((x,i)=>{if(x.status==='rejected')console.warn('Session confirmation failed:',picks[i],x.reason);}));
+  }
   let sesLoaded=false;
   async function loadSesValues(){
     if(sesLoaded)return;sesLoaded=true;
@@ -606,6 +619,7 @@ dialog.dlg::backdrop{background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
     try{
       const r=await fetch(SES_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title}})});
       if(!r.ok)throw new Error('HTTP '+r.status);
+      sendSesConfirmations(picks,first,last,email).catch(()=>{});
       sst.textContent='Thank you for your registration! You are registered for '+picks.length+(picks.length===1?' session.':' sessions.');
       sform.reset();
       setTimeout(sClose,3000);
